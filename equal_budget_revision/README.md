@@ -25,7 +25,7 @@ Create an environment with Python 3.12.16, then install the pinned dependencies:
 python -m pip install numpy==2.3.5 scipy==1.17.0 numba==0.68.1 llvmlite==0.50.0 pandas==2.2.3 matplotlib==3.10.8 Pillow==13.0.0 psutil==7.2.2
 ```
 
-Commands below are run from the directory containing this README. Propagation and reporting limit numerical-library threads to one per worker. The production scheduling uses eight propagation processes and four reporting processes; worker counts affect scheduling, not seeds or sample allocations. Numba compilation is excluded from solver runtime metadata after warm-up.
+Commands below are run from the directory containing this README. Propagation and reporting limit numerical-library threads to one per worker. The production scheduling uses eight regular propagation processes, one optional worker that fills the last small-N Bouc–Wen tasks, and one live reporting process; the final reporting validation can use four processes. Worker counts affect scheduling, not seeds or sample allocations. Numba compilation is excluded from solver runtime metadata after warm-up.
 
 ## Sample allocations and fairness scope
 
@@ -53,7 +53,7 @@ The budget is the number of samples used by an estimator. Metadata separately re
 
 ## Models, settings, and references
 
-`models.py::benchmark_cases()` defines all physical parameters, initial distributions, domains, grids, score settings, and fusion thresholds. `study_config.json` supplies the original integration and control settings. Both PF and auxiliary SDE propagation use a time step of 0.01; the control parameters are `kappa=1.2` and `v_s=0.25`. The equal-budget runner uses a base seed of `202612080`. For model index `m`, case `c`, and repeat `q=0,1,2`, its primary seed is `202612080 + 10000*m + 100*c + q`; the independent auxiliary seed adds 2,000,000.
+`models.py::benchmark_cases()` defines all physical parameters, initial distributions, domains, grids, score settings, and fusion thresholds. Its historical `Npf`, `Nis`, and `Ntotal` fields are retained for reference-file compatibility and are ignored by the equal-budget runner. The explicit task count `N` and the reporting columns `Npf`/`Nis` determine the actual study allocations in the table above. `study_config.json` supplies the original integration and control settings. Both PF and auxiliary SDE propagation use a time step of 0.01; the control parameters are `kappa=1.2` and `v_s=0.25`. The equal-budget runner uses a base seed of `202612080`. For model index `m`, case `c`, and repeat `q=0,1,2`, its primary seed is `202612080 + 10000*m + 100*c + q`; the independent auxiliary seed adds 2,000,000.
 
 | Model | Cases | Terminal time | Reference |
 |---|---:|---:|---|
