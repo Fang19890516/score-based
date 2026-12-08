@@ -21,8 +21,13 @@ python run_study.py --jobs 6 --out results
 python validate.py --nonlinear --output results/validation_nonlinear.json
 python reference_checks.py --reference --primary-results results --output results/reference_checks.json
 python reference_checks.py --mesh --output results/mesh_checks.json
+python density_mesh_check.py --results results
+python production_mesh_check.py --results results
 python plot_results.py --results results --out figures
 ```
+
+The completed numerical results are summarized in [RESULTS.md](RESULTS.md),
+with per-run metrics and diagnostic reports in `results_summary/`.
 
 The production runner writes each reference and ensemble through an atomic
 rename. Re-running resumes validated files. A changed physical model, solver,
@@ -30,6 +35,9 @@ count, seed, time step, or proposal invalidates the matching cached run.
 Use a fresh results directory after changing settings. Pilot data are never
 pooled with production data. `run_manifest.json` records the source digest,
 versions, platform, worker count, and thread limits.
+The recorded campaign also used `precompute.py` with two spare workers for
+eight future cases. It fills the same validated caches and leaves global
+aggregation to the main runner; `precompute_manifest.json` records that work.
 
 ## Predeclared experiment
 
@@ -144,7 +152,9 @@ separately for the actual conventional/Peak-tail reconstruction.
 Timings are observed during concurrent execution. The SIPF runtime field sums
 PF time and the shared larger auxiliary simulation used by the IS-only ablation;
 it is not a dedicated SIPF runtime measurement. No timing is synthesized by
-scaling counts, and no wall-clock speedup is claimed from these runs.
+scaling counts, and no wall-clock speedup is claimed from these runs. Runtime
+fields cover the complete trajectory and are repeated on its reporting rows;
+they are not cumulative timings at the individual reporting times.
 
 ## Figures
 
@@ -164,6 +174,10 @@ fields and never change metric domains. A figure manifest records input hashes.
 - `run_study.py`: resumable runs, per-case diagnostics and aggregate statistics.
 - `validate.py`: analytical checks and nonlinear PF time-step sensitivity.
 - `reference_checks.py`: coupled reference refinement and PF mesh sensitivity.
+- `density_mesh_check.py`: representative reporting-mesh sensitivity against a fixed reference mask.
+- `production_mesh_check.py`: score-mesh refinement at the full production count, reusing cached primary inputs.
+- `precompute.py`: optional independent-case cache filling during a long campaign.
+- `export_release.py`: completeness audit, result tables and release hashes.
 - `plot_results.py`: result-driven figures.
 - `study_config.json`: frozen protocol and settings.
 - `results_summary/`: small production tables, diagnostics and validation reports
