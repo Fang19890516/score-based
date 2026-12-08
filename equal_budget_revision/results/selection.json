@@ -1,0 +1,122 @@
+{
+  "production_selection_eligible": true,
+  "best_configuration": {
+    "budget": 100000,
+    "is_fraction": 0.5,
+    "Npf": 50000,
+    "Nis": 50000,
+    "score": 0.08622834696301761,
+    "geomean_E_p": 0.006482514929672735,
+    "geomean_E_logp": 1.146981981628836,
+    "cases": 48,
+    "rank": 1
+  },
+  "criterion": {
+    "criterion": "exp(mean(log(E_p),log(E_logp)) over all 48 case means)",
+    "case_aggregation": "mean of three run-level errors",
+    "weights": "equal model, parameter case and metric weights",
+    "incomplete_policy": "ineligible; never silently drop failures",
+    "global_configuration": true
+  },
+  "ranked_configurations": [
+    {
+      "budget": 100000,
+      "is_fraction": 0.5,
+      "Npf": 50000,
+      "Nis": 50000,
+      "score": 0.08622834696301761,
+      "geomean_E_p": 0.006482514929672735,
+      "geomean_E_logp": 1.146981981628836,
+      "cases": 48,
+      "rank": 1
+    },
+    {
+      "budget": 100000,
+      "is_fraction": 0.2,
+      "Npf": 80000,
+      "Nis": 20000,
+      "score": 0.08974376021325751,
+      "geomean_E_p": 0.005924563219064662,
+      "geomean_E_logp": 1.3594154031976338,
+      "cases": 48,
+      "rank": 2
+    },
+    {
+      "budget": 100000,
+      "is_fraction": 0.8,
+      "Npf": 20000,
+      "Nis": 80000,
+      "score": 0.09146238805025847,
+      "geomean_E_p": 0.0079376323809742,
+      "geomean_E_logp": 1.053887107181622,
+      "cases": 48,
+      "rank": 3
+    },
+    {
+      "budget": 50000,
+      "is_fraction": 0.5,
+      "Npf": 25000,
+      "Nis": 25000,
+      "score": 0.09962891296174976,
+      "geomean_E_p": 0.007636411421242157,
+      "geomean_E_logp": 1.299814762511228,
+      "cases": 48,
+      "rank": 4
+    },
+    {
+      "budget": 50000,
+      "is_fraction": 0.2,
+      "Npf": 40000,
+      "Nis": 10000,
+      "score": 0.10101820234351508,
+      "geomean_E_p": 0.006859916928236747,
+      "geomean_E_logp": 1.4875802887220022,
+      "cases": 48,
+      "rank": 5
+    },
+    {
+      "budget": 50000,
+      "is_fraction": 0.8,
+      "Npf": 10000,
+      "Nis": 40000,
+      "score": 0.10807676501008938,
+      "geomean_E_p": 0.009673436200026671,
+      "geomean_E_logp": 1.2074909983914384,
+      "cases": 48,
+      "rank": 6
+    },
+    {
+      "budget": 30000,
+      "is_fraction": 0.5,
+      "Npf": 15000,
+      "Nis": 15000,
+      "score": 0.11137267894350754,
+      "geomean_E_p": 0.008784938538448661,
+      "geomean_E_logp": 1.4119476830448061,
+      "cases": 48,
+      "rank": 7
+    },
+    {
+      "budget": 30000,
+      "is_fraction": 0.2,
+      "Npf": 24000,
+      "Nis": 6000,
+      "score": 0.11261870820123009,
+      "geomean_E_p": 0.00801581027655888,
+      "geomean_E_logp": 1.5822447138006,
+      "cases": 48,
+      "rank": 8
+    },
+    {
+      "budget": 30000,
+      "is_fraction": 0.8,
+      "Npf": 6000,
+      "Nis": 24000,
+      "score": 0.12203423274290238,
+      "geomean_E_p": 0.011288443866795814,
+      "geomean_E_logp": 1.3192565899143744,
+      "cases": 48,
+      "rank": 9
+    }
+  ]
+}

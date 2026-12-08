@@ -201,3 +201,31 @@ Particle checkpoints are atomic compressed NPZ files under `particles/<model>_ca
 Repeating the same propagation command resumes from valid checkpoints. `propagation_progress.json` records completed and failed task counts; JSON progress lines identify each task. `propagation_failures.json` contains failed task requests and tracebacks. Successful checkpoints remain reusable after a failure. Reporting has corresponding `analysis_progress.json` and `analysis_failures.json` files and writes an atomic `case_metrics/<model>_caseNN_rQQ.json` for each case–repeat pair. An exception prevents final selection.
 
 Keep one immutable set of numerical checkpoints for each completed analysis. If a checkpoint is intentionally replaced after reporting, remove its corresponding case–repeat metrics JSON before reanalysis so that its fields are recomputed. Changes to physical source, configuration, or reporting code require compatible fresh analysis; retain the previous protocol and results for provenance.
+
+## Data packages
+
+The main results archive contains the complete numerical tables, reference fields, selected figure, interpretation, and provenance. Large particle checkpoints are supplied separately as four model archives, each containing 540 checkpoints under `results/particles/`. Extract all archives into the same parent directory to reconstruct the study layout. The main archive includes a `PARTICLE_DOWNLOADS.json` index for the user's saved data packages; these private download links are not part of the public code repository. The recorded protocol and scripts also regenerate every checkpoint from scratch.
+
+`package_equal_budget.py --root .. --out <path>` creates the compact results archive. Add `--particles ou1d`, `ou2d`, `rayleigh`, or `bouc_wen` to package one model's particle data. `--particles all` creates a local full archive that may exceed file-transfer size limits. The optional `watch_equal_budget_analysis.py` reports completed case–repeat sets while propagation runs. `finish_equal_budget_analysis.py` waits for all 2,160 propagation tasks, then completes and validates reporting with four workers; the live watcher remains the sole global-summary writer.
+
+## Completed allocation scan
+
+All 2,160 propagation checkpoints and 144 reporting units completed with zero failures. The numerical tables contain 2,160 unique run-level records and 720 case means. The selected configuration is **B=100,000, r=50%**, with 50,000 PT physical particles and 50,000 controlled IS paths; PF and PT baselines each use 100,000 particles. The same configuration is used for every panel.
+
+| Total samples | IS 20%: J | IS 50%: J | IS 80%: J |
+|---:|---:|---:|---:|
+| 30,000 | 0.112619 | 0.111373 | 0.122034 |
+| 50,000 | 0.101018 | 0.099629 | 0.108077 |
+| 100,000 | 0.089744 | **0.086228** | 0.091462 |
+
+At each budget, increasing the IS allocation reduces the geometric-mean log-PDF error while increasing the geometric-mean PDF error. At B=100,000, changing r from 50% to 80% reduces log-PDF error by 8.1%, increases PDF error by 22.4%, and increases J by 6.1%. Thus 50% is the best compromise under the predeclared objective on this tested grid.
+
+At the selected allocation, SIPF lowers log-PDF error against both baselines in all 48 parameter cases. Ordinary PDF accuracy has a trade-off: conventional PF remains best for the OU problems; Rayleigh improves both metrics against both baselines in all twelve cases; Bouc–Wen improves PDF error against conventional PF in nine cases but has higher PDF error than PT in every case. These are accuracy observations at equal used-sample budgets, not runtime or universal-optimality claims.
+
+Executed numerical tables and source/environment hashes are in `results/`. Large particle checkpoints and prepared nonlinear reference fields are distributed separately and can also be regenerated with the recorded protocol. The four particle packages each contain 540 checkpoints. No private download URLs are committed here.
+
+To redraw the committed complete tables from this directory without rerunning propagation:
+
+```bash
+python plot_equal_budget.py --metrics results/metrics.csv --selection results/selection.json --out figures
+```

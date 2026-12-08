@@ -1,0 +1,2901 @@
+{
+  "protocol": {
+    "version": "equal-budget-SIPF-2026-12-08",
+    "budgets": [
+      30000,
+      50000,
+      100000
+    ],
+    "is_fractions": [
+      0.2,
+      0.5,
+      0.8
+    ],
+    "repeats": 3,
+    "seed_base": 202612080,
+    "pf_dt": 0.01,
+    "sde_dt": 0.01,
+    "proposal": {
+      "kappa": 1.2,
+      "v_s": 0.25
+    },
+    "core_hash": "9058f49fdd73d06f2b55eb77e622e8e431f5e57b95f7c0fd0653d730b347bcac",
+    "analysis_hash": "006129fa8f393efad6b583876b1ec51a881360c4e06d24862b88efb56b575539",
+    "source_commit": "17aa4cb3924a63940a957a7d53e96409106a8996",
+    "terminal_only": true,
+    "methods": [
+      "conventional",
+      "peak_tail",
+      "sipf"
+    ],
+    "reference_count": 1000000,
+    "selection": {
+      "criterion": "exp(mean(log(E_p),log(E_logp)) over all 48 case means)",
+      "case_aggregation": "mean of three run-level errors",
+      "weights": "equal model, parameter case and metric weights",
+      "incomplete_policy": "ineligible; never silently drop failures",
+      "global_configuration": true
+    },
+    "auxiliary_coupling": "one independent max-size pool; prefixes reused and likelihoods renormalized within each prefix",
+    "interacting_pf_coupling": "separately integrate every distinct N; reuse only identical model/method/N/seed tasks",
+    "timing": "observed shared work only; no prorated auxiliary runtime or isolated-SIPF speed claim",
+    "solver_module": "solver_fast"
+  },
+  "complete_for_declared_scope": true,
+  "production_selection_eligible": true,
+  "run_rows": 2160,
+  "case_mean_rows": 720,
+  "case_count": 48,
+  "best_configuration": {
+    "budget": 100000,
+    "is_fraction": 0.5,
+    "Npf": 50000,
+    "Nis": 50000,
+    "score": 0.08622834696301761,
+    "geomean_E_p": 0.006482514929672735,
+    "geomean_E_logp": 1.146981981628836,
+    "cases": 48,
+    "rank": 1
+  },
+  "provisional_configuration": null,
+  "configurations": [
+    {
+      "budget": 100000,
+      "is_fraction": 0.5,
+      "Npf": 50000,
+      "Nis": 50000,
+      "score": 0.08622834696301761,
+      "geomean_E_p": 0.006482514929672735,
+      "geomean_E_logp": 1.146981981628836,
+      "cases": 48,
+      "rank": 1
+    },
+    {
+      "budget": 100000,
+      "is_fraction": 0.2,
+      "Npf": 80000,
+      "Nis": 20000,
+      "score": 0.08974376021325751,
+      "geomean_E_p": 0.005924563219064662,
+      "geomean_E_logp": 1.3594154031976338,
+      "cases": 48,
+      "rank": 2
+    },
+    {
+      "budget": 100000,
+      "is_fraction": 0.8,
+      "Npf": 20000,
+      "Nis": 80000,
+      "score": 0.09146238805025847,
+      "geomean_E_p": 0.0079376323809742,
+      "geomean_E_logp": 1.053887107181622,
+      "cases": 48,
+      "rank": 3
+    },
+    {
+      "budget": 50000,
+      "is_fraction": 0.5,
+      "Npf": 25000,
+      "Nis": 25000,
+      "score": 0.09962891296174976,
+      "geomean_E_p": 0.007636411421242157,
+      "geomean_E_logp": 1.299814762511228,
+      "cases": 48,
+      "rank": 4
+    },
+    {
+      "budget": 50000,
+      "is_fraction": 0.2,
+      "Npf": 40000,
+      "Nis": 10000,
+      "score": 0.10101820234351508,
+      "geomean_E_p": 0.006859916928236747,
+      "geomean_E_logp": 1.4875802887220022,
+      "cases": 48,
+      "rank": 5
+    },
+    {
+      "budget": 50000,
+      "is_fraction": 0.8,
+      "Npf": 10000,
+      "Nis": 40000,
+      "score": 0.10807676501008938,
+      "geomean_E_p": 0.009673436200026671,
+      "geomean_E_logp": 1.2074909983914384,
+      "cases": 48,
+      "rank": 6
+    },
+    {
+      "budget": 30000,
+      "is_fraction": 0.5,
+      "Npf": 15000,
+      "Nis": 15000,
+      "score": 0.11137267894350754,
+      "geomean_E_p": 0.008784938538448661,
+      "geomean_E_logp": 1.4119476830448061,
+      "cases": 48,
+      "rank": 7
+    },
+    {
+      "budget": 30000,
+      "is_fraction": 0.2,
+      "Npf": 24000,
+      "Nis": 6000,
+      "score": 0.11261870820123009,
+      "geomean_E_p": 0.00801581027655888,
+      "geomean_E_logp": 1.5822447138006,
+      "cases": 48,
+      "rank": 8
+    },
+    {
+      "budget": 30000,
+      "is_fraction": 0.8,
+      "Npf": 6000,
+      "Nis": 24000,
+      "score": 0.12203423274290238,
+      "geomean_E_p": 0.011288443866795814,
+      "geomean_E_logp": 1.3192565899143744,
+      "cases": 48,
+      "rank": 9
+    }
+  ],
+  "configuration_details": [
+    {
+      "budget": 30000,
+      "is_fraction": 0.2,
+      "Npf": 24000,
+      "Nis": 6000,
+      "score": 0.11261870820123009,
+      "geomean_E_p": 0.00801581027655888,
+      "geomean_E_logp": 1.5822447138006,
+      "cases": 48,
+      "model_results": [
+        {
+          "model": "ou1d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.00044459137967811104,
+                "geomean": 0.00044533361663736586,
+                "minimum": 0.0004437713862858127,
+                "maximum": 0.00045481953078424004
+              },
+              "E_logp": {
+                "median": 5.308845473461756,
+                "geomean": 5.286626784444373,
+                "minimum": 5.042328443985675,
+                "maximum": 5.354284131976269
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.0014121539983761697,
+                "geomean": 0.00141308220607331,
+                "minimum": 0.0014114015767945761,
+                "maximum": 0.0014194048129817585
+              },
+              "E_logp": {
+                "median": 5.003156149496244,
+                "geomean": 4.976292239795748,
+                "minimum": 4.720259861228548,
+                "maximum": 5.032865908426355
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.0017920837553853804,
+                "geomean": 0.0018015998430319351,
+                "minimum": 0.001654970876289909,
+                "maximum": 0.0019632446421701455
+              },
+              "E_logp": {
+                "median": 2.075873454187473,
+                "geomean": 2.059777112290181,
+                "minimum": 0.9580354134254526,
+                "maximum": 3.9634383575244807
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -303.46475245684235,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 60.7993377944148,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -26.740372267366652,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 58.41484756414075,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "ou2d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.0014047538558619609,
+                "geomean": 0.001380502512896762,
+                "minimum": 0.0011999645815998505,
+                "maximum": 0.0014616695449875157
+              },
+              "E_logp": {
+                "median": 8.154196606424552,
+                "geomean": 8.147225945837478,
+                "minimum": 8.068909326744974,
+                "maximum": 8.180062691524697
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.004639611191622367,
+                "geomean": 0.004694194287802374,
+                "minimum": 0.004576811832255505,
+                "maximum": 0.0050600081504659595
+              },
+              "E_logp": {
+                "median": 7.536844526692534,
+                "geomean": 7.540343067551238,
+                "minimum": 7.46384389912123,
+                "maximum": 7.5981470847249435
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.006524863165903377,
+                "geomean": 0.006544990614467094,
+                "minimum": 0.006195911579884421,
+                "maximum": 0.006890721566095548
+              },
+              "E_logp": {
+                "median": 1.9826759004493002,
+                "geomean": 1.8417883785408187,
+                "minimum": 1.2019575127786954,
+                "maximum": 2.621197020720977
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -365.77798785282397,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 75.7209242368828,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -38.64106864089665,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 73.75374264398825,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "rayleigh",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.013963262229439239,
+                "geomean": 0.013917274183737631,
+                "minimum": 0.011570833132384432,
+                "maximum": 0.01701578723319472
+              },
+              "E_logp": {
+                "median": 2.3158837390727127,
+                "geomean": 2.364010666447834,
+                "minimum": 1.6075055856018314,
+                "maximum": 3.0264642416925334
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.011875023429966283,
+                "geomean": 0.011589357941618764,
+                "minimum": 0.009932451027581854,
+                "maximum": 0.012832532212113995
+              },
+              "E_logp": {
+                "median": 3.3914826491401557,
+                "geomean": 3.4206510388578937,
+                "minimum": 2.4784131888183567,
+                "maximum": 4.177088994050134
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.011675263287396449,
+                "geomean": 0.011383186446425523,
+                "minimum": 0.009580480281065394,
+                "maximum": 0.012981786349980378
+              },
+              "E_logp": {
+                "median": 0.8728892621438091,
+                "geomean": 0.8581637742197145,
+                "minimum": 0.692574582190129,
+                "maximum": 0.9805779464429568
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": 17.79659028406901,
+                "wins": 12,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 63.63533616011034,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": 2.2384972758654587,
+                "wins": 9,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 74.72649076427652,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "bouc_wen",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.031126906168536334,
+                "geomean": 0.031480229503803706,
+                "minimum": 0.029145373127038094,
+                "maximum": 0.03721845838183397
+              },
+              "E_logp": {
+                "median": 5.97499873987036,
+                "geomean": 5.987707850808347,
+                "minimum": 5.7904487945546,
+                "maximum": 6.341356583918312
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.028743368327421928,
+                "geomean": 0.02930085253260947,
+                "minimum": 0.027016755562413296,
+                "maximum": 0.03473737060579978
+              },
+              "E_logp": {
+                "median": 6.121718568330866,
+                "geomean": 6.128831044039864,
+                "minimum": 5.808904888037137,
+                "maximum": 6.479710227242221
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.03001569452905159,
+                "geomean": 0.030758029222439275,
+                "minimum": 0.02828207693803324,
+                "maximum": 0.03666729593638073
+              },
+              "E_logp": {
+                "median": 1.9356899747098124,
+                "geomean": 1.9251495828658771,
+                "minimum": 1.7977608919389902,
+                "maximum": 2.0342731012045028
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": 2.647973295052658,
+                "wins": 8,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 67.68626631340723,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -5.014906554273201,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 68.33240732869673,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "budget": 30000,
+      "is_fraction": 0.5,
+      "Npf": 15000,
+      "Nis": 15000,
+      "score": 0.11137267894350754,
+      "geomean_E_p": 0.008784938538448661,
+      "geomean_E_logp": 1.4119476830448061,
+      "cases": 48,
+      "model_results": [
+        {
+          "model": "ou1d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.00044459137967811104,
+                "geomean": 0.00044533361663736586,
+                "minimum": 0.0004437713862858127,
+                "maximum": 0.00045481953078424004
+              },
+              "E_logp": {
+                "median": 5.308845473461756,
+                "geomean": 5.286626784444373,
+                "minimum": 5.042328443985675,
+                "maximum": 5.354284131976269
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.0014121539983761697,
+                "geomean": 0.00141308220607331,
+                "minimum": 0.0014114015767945761,
+                "maximum": 0.0014194048129817585
+              },
+              "E_logp": {
+                "median": 5.003156149496244,
+                "geomean": 4.976292239795748,
+                "minimum": 4.720259861228548,
+                "maximum": 5.032865908426355
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.00212682524423886,
+                "geomean": 0.0021351414846834623,
+                "minimum": 0.002068414077574792,
+                "maximum": 0.0022063017520752184
+              },
+              "E_logp": {
+                "median": 1.4735131118538403,
+                "geomean": 1.6181802108399395,
+                "minimum": 0.9656480618953561,
+                "maximum": 3.7384210952299757
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -376.8332553046535,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 72.3659892149829,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -50.29045906669318,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 70.65646854266895,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "ou2d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.0014047538558619609,
+                "geomean": 0.001380502512896762,
+                "minimum": 0.0011999645815998505,
+                "maximum": 0.0014616695449875157
+              },
+              "E_logp": {
+                "median": 8.154196606424552,
+                "geomean": 8.147225945837478,
+                "minimum": 8.068909326744974,
+                "maximum": 8.180062691524697
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.004639611191622367,
+                "geomean": 0.004694194287802374,
+                "minimum": 0.004576811832255505,
+                "maximum": 0.0050600081504659595
+              },
+              "E_logp": {
+                "median": 7.536844526692534,
+                "geomean": 7.540343067551238,
+                "minimum": 7.46384389912123,
+                "maximum": 7.5981470847249435
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.007087109683394252,
+                "geomean": 0.007164606734566928,
+                "minimum": 0.006910548621817042,
+                "maximum": 0.0076291083294874424
+              },
+              "E_logp": {
+                "median": 1.7039482312138485,
+                "geomean": 1.6635246105775983,
+                "minimum": 1.0746927638611599,
+                "maximum": 2.514252001459271
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -402.7597651495869,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 79.05039899135721,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -51.654713450275715,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 77.41454113341445,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "rayleigh",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.013963262229439239,
+                "geomean": 0.013917274183737631,
+                "minimum": 0.011570833132384432,
+                "maximum": 0.01701578723319472
+              },
+              "E_logp": {
+                "median": 2.3158837390727127,
+                "geomean": 2.364010666447834,
+                "minimum": 1.6075055856018314,
+                "maximum": 3.0264642416925334
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.011875023429966283,
+                "geomean": 0.011589357941618764,
+                "minimum": 0.009932451027581854,
+                "maximum": 0.012832532212113995
+              },
+              "E_logp": {
+                "median": 3.3914826491401557,
+                "geomean": 3.4206510388578937,
+                "minimum": 2.4784131888183567,
+                "maximum": 4.177088994050134
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.012013261325506324,
+                "geomean": 0.011721707965953064,
+                "minimum": 0.009813056010341522,
+                "maximum": 0.013508633506118653
+              },
+              "E_logp": {
+                "median": 0.7945945773424075,
+                "geomean": 0.7800565164972619,
+                "minimum": 0.6547565642526658,
+                "maximum": 0.8556631401271596
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": 15.658676243944718,
+                "wins": 12,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 67.21254521471077,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -0.09486934092552968,
+                "wins": 5,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 77.2168642658704,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "bouc_wen",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.031126906168536334,
+                "geomean": 0.031480229503803706,
+                "minimum": 0.029145373127038094,
+                "maximum": 0.03721845838183397
+              },
+              "E_logp": {
+                "median": 5.97499873987036,
+                "geomean": 5.987707850808347,
+                "minimum": 5.7904487945546,
+                "maximum": 6.341356583918312
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.028743368327421928,
+                "geomean": 0.02930085253260947,
+                "minimum": 0.027016755562413296,
+                "maximum": 0.03473737060579978
+              },
+              "E_logp": {
+                "median": 6.121718568330866,
+                "geomean": 6.128831044039864,
+                "minimum": 5.808904888037137,
+                "maximum": 6.479710227242221
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.03299176866542483,
+                "geomean": 0.03321582140834329,
+                "minimum": 0.02858804861871213,
+                "maximum": 0.04045380005527604
+              },
+              "E_logp": {
+                "median": 1.9032687963786619,
+                "geomean": 1.8927455552980228,
+                "minimum": 1.8196337108174065,
+                "maximum": 1.983620414005185
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -4.8886393799918775,
+                "wins": 1,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 68.26892846531625,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -13.431849150552488,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 68.90341097070859,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "budget": 30000,
+      "is_fraction": 0.8,
+      "Npf": 6000,
+      "Nis": 24000,
+      "score": 0.12203423274290238,
+      "geomean_E_p": 0.011288443866795814,
+      "geomean_E_logp": 1.3192565899143744,
+      "cases": 48,
+      "model_results": [
+        {
+          "model": "ou1d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.00044459137967811104,
+                "geomean": 0.00044533361663736586,
+                "minimum": 0.0004437713862858127,
+                "maximum": 0.00045481953078424004
+              },
+              "E_logp": {
+                "median": 5.308845473461756,
+                "geomean": 5.286626784444373,
+                "minimum": 5.042328443985675,
+                "maximum": 5.354284131976269
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.0014121539983761697,
+                "geomean": 0.00141308220607331,
+                "minimum": 0.0014114015767945761,
+                "maximum": 0.0014194048129817585
+              },
+              "E_logp": {
+                "median": 5.003156149496244,
+                "geomean": 4.976292239795748,
+                "minimum": 4.720259861228548,
+                "maximum": 5.032865908426355
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.0031150689021261476,
+                "geomean": 0.0031229259230014413,
+                "minimum": 0.0030894606993100743,
+                "maximum": 0.0031837002045867393
+              },
+              "E_logp": {
+                "median": 1.62696358793922,
+                "geomean": 1.423755132078325,
+                "minimum": 0.629425677766892,
+                "maximum": 3.717171954995217
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -600.8321278739136,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 69.43441107485275,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -120.59173161395806,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 67.57929164597867,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "ou2d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.0014047538558619609,
+                "geomean": 0.001380502512896762,
+                "minimum": 0.0011999645815998505,
+                "maximum": 0.0014616695449875157
+              },
+              "E_logp": {
+                "median": 8.154196606424552,
+                "geomean": 8.147225945837478,
+                "minimum": 8.068909326744974,
+                "maximum": 8.180062691524697
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.004639611191622367,
+                "geomean": 0.004694194287802374,
+                "minimum": 0.004576811832255505,
+                "maximum": 0.0050600081504659595
+              },
+              "E_logp": {
+                "median": 7.536844526692534,
+                "geomean": 7.540343067551238,
+                "minimum": 7.46384389912123,
+                "maximum": 7.5981470847249435
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.00882319976685272,
+                "geomean": 0.00893976739315731,
+                "minimum": 0.008621165810616232,
+                "maximum": 0.009656201320166678
+              },
+              "E_logp": {
+                "median": 1.6310116810932347,
+                "geomean": 1.5523266886419091,
+                "minimum": 1.055423776283478,
+                "maximum": 2.307862551178991
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -525.0517016596149,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 79.98132761700293,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -90.3250490006999,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 78.33516117172199,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "rayleigh",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.013963262229439239,
+                "geomean": 0.013917274183737631,
+                "minimum": 0.011570833132384432,
+                "maximum": 0.01701578723319472
+              },
+              "E_logp": {
+                "median": 2.3158837390727127,
+                "geomean": 2.364010666447834,
+                "minimum": 1.6075055856018314,
+                "maximum": 3.0264642416925334
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.011875023429966283,
+                "geomean": 0.011589357941618764,
+                "minimum": 0.009932451027581854,
+                "maximum": 0.012832532212113995
+              },
+              "E_logp": {
+                "median": 3.3914826491401557,
+                "geomean": 3.4206510388578937,
+                "minimum": 2.4784131888183567,
+                "maximum": 4.177088994050134
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.013425827666082076,
+                "geomean": 0.013194445298459083,
+                "minimum": 0.01094876250601808,
+                "maximum": 0.01595799180325451
+              },
+              "E_logp": {
+                "median": 0.7558493559104928,
+                "geomean": 0.7442162923669353,
+                "minimum": 0.6563977704966207,
+                "maximum": 0.8283028082340945
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": 5.234628912114092,
+                "wins": 11,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 68.73592525941189,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -12.264052380447321,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 78.45093912685218,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "bouc_wen",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.031126906168536334,
+                "geomean": 0.031480229503803706,
+                "minimum": 0.029145373127038094,
+                "maximum": 0.03721845838183397
+              },
+              "E_logp": {
+                "median": 5.97499873987036,
+                "geomean": 5.987707850808347,
+                "minimum": 5.7904487945546,
+                "maximum": 6.341356583918312
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.028743368327421928,
+                "geomean": 0.02930085253260947,
+                "minimum": 0.027016755562413296,
+                "maximum": 0.03473737060579978
+              },
+              "E_logp": {
+                "median": 6.121718568330866,
+                "geomean": 6.128831044039864,
+                "minimum": 5.808904888037137,
+                "maximum": 6.479710227242221
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.043828481257281574,
+                "geomean": 0.04408159218065803,
+                "minimum": 0.03840516438371224,
+                "maximum": 0.05265819901076401
+              },
+              "E_logp": {
+                "median": 1.843311398702991,
+                "geomean": 1.8416177357226935,
+                "minimum": 1.761261634162029,
+                "maximum": 2.0038880671663652
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -41.37413661012012,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 69.34624239625603,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -51.50084389392248,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 70.0730795054875,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "budget": 50000,
+      "is_fraction": 0.2,
+      "Npf": 40000,
+      "Nis": 10000,
+      "score": 0.10101820234351508,
+      "geomean_E_p": 0.006859916928236747,
+      "geomean_E_logp": 1.4875802887220022,
+      "cases": 48,
+      "model_results": [
+        {
+          "model": "ou1d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.00044277595864841777,
+                "geomean": 0.00044312404820272424,
+                "minimum": 0.0004413863840555409,
+                "maximum": 0.0004455731423189359
+              },
+              "E_logp": {
+                "median": 5.067869177077307,
+                "geomean": 5.046458395828141,
+                "minimum": 4.78714125059824,
+                "maximum": 5.109292866887013
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.0012622317840612963,
+                "geomean": 0.0012628247762844784,
+                "minimum": 0.0012618952186253338,
+                "maximum": 0.0012656266870044576
+              },
+              "E_logp": {
+                "median": 4.740557771267294,
+                "geomean": 4.715852375775734,
+                "minimum": 4.442498341717411,
+                "maximum": 4.786542554065574
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.0013344425902831413,
+                "geomean": 0.0013453912472615945,
+                "minimum": 0.0012595658733600213,
+                "maximum": 0.0014465259060790936
+              },
+              "E_logp": {
+                "median": 1.6097439757672791,
+                "geomean": 1.8515636916220588,
+                "minimum": 1.2423223309456952,
+                "maximum": 3.6846686738789116
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -201.4576702999693,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 68.19421151182621,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -5.745304595420297,
+                "wins": 1,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 65.983712233439,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "ou2d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.0013503683476556022,
+                "geomean": 0.0013385274200170443,
+                "minimum": 0.0012555704591787678,
+                "maximum": 0.0013806797500370697
+              },
+              "E_logp": {
+                "median": 7.955656483576962,
+                "geomean": 7.958065155714269,
+                "minimum": 7.874417514361693,
+                "maximum": 8.025418857183128
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.003777524421203806,
+                "geomean": 0.0038288837242242183,
+                "minimum": 0.0037065721434669714,
+                "maximum": 0.004179822759712941
+              },
+              "E_logp": {
+                "median": 7.157841644202605,
+                "geomean": 7.1535197862657265,
+                "minimum": 7.025400538109463,
+                "maximum": 7.266662234518027
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.005258942183660898,
+                "geomean": 0.005263722870952518,
+                "minimum": 0.0049650368275094255,
+                "maximum": 0.005658186123676489
+              },
+              "E_logp": {
+                "median": 1.7697610002839226,
+                "geomean": 1.721114651956949,
+                "minimum": 1.1314989931400836,
+                "maximum": 2.5390323983356913
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -292.39911233262643,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 77.74573678091544,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -34.90831888139604,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 75.20187719068826,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "rayleigh",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.013683459259667428,
+                "geomean": 0.013656710897353506,
+                "minimum": 0.011451285727837367,
+                "maximum": 0.016529382999721138
+              },
+              "E_logp": {
+                "median": 2.313638167491087,
+                "geomean": 2.357987936898735,
+                "minimum": 1.6551075815166734,
+                "maximum": 2.9938278617817815
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.011875494056880154,
+                "geomean": 0.011585094453185929,
+                "minimum": 0.009965986792122716,
+                "maximum": 0.012770730936222122
+              },
+              "E_logp": {
+                "median": 3.617119522281387,
+                "geomean": 3.6698360065213205,
+                "minimum": 2.814248122788266,
+                "maximum": 4.345320738217474
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.011518876658427518,
+                "geomean": 0.011229858286497248,
+                "minimum": 0.00950486039384056,
+                "maximum": 0.012619499588187595
+              },
+              "E_logp": {
+                "median": 0.8308270426809419,
+                "geomean": 0.8165031775242777,
+                "minimum": 0.669635156943743,
+                "maximum": 0.899098982921838
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": 17.346270170475808,
+                "wins": 12,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 64.83210347411656,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": 3.14732405328943,
+                "wins": 12,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 77.69551378695982,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "bouc_wen",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.02887045984645719,
+                "geomean": 0.029195986083051875,
+                "minimum": 0.027378941952710612,
+                "maximum": 0.033848383763314865
+              },
+              "E_logp": {
+                "median": 5.819388801296629,
+                "geomean": 5.828535558469835,
+                "minimum": 5.629719304466742,
+                "maximum": 6.1863064206583696
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.026303747296295667,
+                "geomean": 0.026658289558738033,
+                "minimum": 0.025005951677971205,
+                "maximum": 0.031015912896407347
+              },
+              "E_logp": {
+                "median": 5.655029122641615,
+                "geomean": 5.656876059856999,
+                "minimum": 5.347570302560794,
+                "maximum": 6.078989679129698
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.027210381826030656,
+                "geomean": 0.027845789537713283,
+                "minimum": 0.025907927983237253,
+                "maximum": 0.03204970723297374
+              },
+              "E_logp": {
+                "median": 1.8798128325448098,
+                "geomean": 1.8819813851566793,
+                "minimum": 1.8096353651129184,
+                "maximum": 1.9563484759797027
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": 5.320078186659183,
+                "wins": 10,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 67.65145050120856,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -3.569732513558488,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 66.65919499640138,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "budget": 50000,
+      "is_fraction": 0.5,
+      "Npf": 25000,
+      "Nis": 25000,
+      "score": 0.09962891296174976,
+      "geomean_E_p": 0.007636411421242157,
+      "geomean_E_logp": 1.299814762511228,
+      "cases": 48,
+      "model_results": [
+        {
+          "model": "ou1d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.00044277595864841777,
+                "geomean": 0.00044312404820272424,
+                "minimum": 0.0004413863840555409,
+                "maximum": 0.0004455731423189359
+              },
+              "E_logp": {
+                "median": 5.067869177077307,
+                "geomean": 5.046458395828141,
+                "minimum": 4.78714125059824,
+                "maximum": 5.109292866887013
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.0012622317840612963,
+                "geomean": 0.0012628247762844784,
+                "minimum": 0.0012618952186253338,
+                "maximum": 0.0012656266870044576
+              },
+              "E_logp": {
+                "median": 4.740557771267294,
+                "geomean": 4.715852375775734,
+                "minimum": 4.442498341717411,
+                "maximum": 4.786542554065574
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.001687826261696993,
+                "geomean": 0.0017004771162915909,
+                "minimum": 0.001662217794852546,
+                "maximum": 0.0017680578357060523
+              },
+              "E_logp": {
+                "median": 1.6090129908831814,
+                "geomean": 1.3665067493464975,
+                "minimum": 0.6354732767400827,
+                "maximum": 3.150422540881859
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -280.07818851707486,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 68.2179121714301,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -33.57152959112199,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 66.02155442286191,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "ou2d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.0013503683476556022,
+                "geomean": 0.0013385274200170443,
+                "minimum": 0.0012555704591787678,
+                "maximum": 0.0013806797500370697
+              },
+              "E_logp": {
+                "median": 7.955656483576962,
+                "geomean": 7.958065155714269,
+                "minimum": 7.874417514361693,
+                "maximum": 8.025418857183128
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.003777524421203806,
+                "geomean": 0.0038288837242242183,
+                "minimum": 0.0037065721434669714,
+                "maximum": 0.004179822759712941
+              },
+              "E_logp": {
+                "median": 7.157841644202605,
+                "geomean": 7.1535197862657265,
+                "minimum": 7.025400538109463,
+                "maximum": 7.266662234518027
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.005801498059548788,
+                "geomean": 0.0058762045259204525,
+                "minimum": 0.0056728923030533425,
+                "maximum": 0.006324216529950611
+              },
+              "E_logp": {
+                "median": 1.5827495027707592,
+                "geomean": 1.5283642008870215,
+                "minimum": 1.0278099702563808,
+                "maximum": 2.3390843631316742
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -329.99307346988223,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 80.08217319385444,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -53.762334682957956,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 77.79665804362992,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "rayleigh",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.013683459259667428,
+                "geomean": 0.013656710897353506,
+                "minimum": 0.011451285727837367,
+                "maximum": 0.016529382999721138
+              },
+              "E_logp": {
+                "median": 2.313638167491087,
+                "geomean": 2.357987936898735,
+                "minimum": 1.6551075815166734,
+                "maximum": 2.9938278617817815
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.011875494056880154,
+                "geomean": 0.011585094453185929,
+                "minimum": 0.009965986792122716,
+                "maximum": 0.012770730936222122
+              },
+              "E_logp": {
+                "median": 3.617119522281387,
+                "geomean": 3.6698360065213205,
+                "minimum": 2.814248122788266,
+                "maximum": 4.345320738217474
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.011650158116742939,
+                "geomean": 0.011348818666989701,
+                "minimum": 0.009565400112849313,
+                "maximum": 0.01284205927658306
+              },
+              "E_logp": {
+                "median": 0.7567133912302533,
+                "geomean": 0.7457288325974503,
+                "minimum": 0.6594556026089285,
+                "maximum": 0.8306428161297997
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": 16.710368196015086,
+                "wins": 12,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 67.97577664902165,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": 2.3000178803246065,
+                "wins": 8,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 79.82831127546368,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "bouc_wen",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.02887045984645719,
+                "geomean": 0.029195986083051875,
+                "minimum": 0.027378941952710612,
+                "maximum": 0.033848383763314865
+              },
+              "E_logp": {
+                "median": 5.819388801296629,
+                "geomean": 5.828535558469835,
+                "minimum": 5.629719304466742,
+                "maximum": 6.1863064206583696
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.026303747296295667,
+                "geomean": 0.026658289558738033,
+                "minimum": 0.025005951677971205,
+                "maximum": 0.031015912896407347
+              },
+              "E_logp": {
+                "median": 5.655029122641615,
+                "geomean": 5.656876059856999,
+                "minimum": 5.347570302560794,
+                "maximum": 6.078989679129698
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.02947989644495176,
+                "geomean": 0.0299874075418335,
+                "minimum": 0.02780011052869868,
+                "maximum": 0.03569330525520088
+              },
+              "E_logp": {
+                "median": 1.8324474723463706,
+                "geomean": 1.8327629125732907,
+                "minimum": 1.7525870342660232,
+                "maximum": 1.997783333493512
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -3.2845818005711513,
+                "wins": 3,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 68.59115572747707,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -12.8658356018596,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 67.76221445144776,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "budget": 50000,
+      "is_fraction": 0.8,
+      "Npf": 10000,
+      "Nis": 40000,
+      "score": 0.10807676501008938,
+      "geomean_E_p": 0.009673436200026671,
+      "geomean_E_logp": 1.2074909983914384,
+      "cases": 48,
+      "model_results": [
+        {
+          "model": "ou1d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.00044277595864841777,
+                "geomean": 0.00044312404820272424,
+                "minimum": 0.0004413863840555409,
+                "maximum": 0.0004455731423189359
+              },
+              "E_logp": {
+                "median": 5.067869177077307,
+                "geomean": 5.046458395828141,
+                "minimum": 4.78714125059824,
+                "maximum": 5.109292866887013
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.0012622317840612963,
+                "geomean": 0.0012628247762844784,
+                "minimum": 0.0012618952186253338,
+                "maximum": 0.0012656266870044576
+              },
+              "E_logp": {
+                "median": 4.740557771267294,
+                "geomean": 4.715852375775734,
+                "minimum": 4.442498341717411,
+                "maximum": 4.786542554065574
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.002553899572534839,
+                "geomean": 0.002559460644811995,
+                "minimum": 0.0025181811881896583,
+                "maximum": 0.0026058186477879736
+              },
+              "E_logp": {
+                "median": 1.35719948755257,
+                "geomean": 1.2358785847452494,
+                "minimum": 0.4948662237003605,
+                "maximum": 3.2932496661639785
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -476.0229358626052,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 73.22930384731754,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -102.05791717556183,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 71.34802418186538,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "ou2d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.0013503683476556022,
+                "geomean": 0.0013385274200170443,
+                "minimum": 0.0012555704591787678,
+                "maximum": 0.0013806797500370697
+              },
+              "E_logp": {
+                "median": 7.955656483576962,
+                "geomean": 7.958065155714269,
+                "minimum": 7.874417514361693,
+                "maximum": 8.025418857183128
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.003777524421203806,
+                "geomean": 0.0038288837242242183,
+                "minimum": 0.0037065721434669714,
+                "maximum": 0.004179822759712941
+              },
+              "E_logp": {
+                "median": 7.157841644202605,
+                "geomean": 7.1535197862657265,
+                "minimum": 7.025400538109463,
+                "maximum": 7.266662234518027
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.0073855266538098655,
+                "geomean": 0.0074797764025697246,
+                "minimum": 0.007217171713664635,
+                "maximum": 0.008052542680208517
+              },
+              "E_logp": {
+                "median": 1.4616026039832533,
+                "geomean": 1.3683267028363806,
+                "minimum": 0.8905408664532151,
+                "maximum": 2.3124376956215547
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -448.8101735385597,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 81.6070617356776,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -94.73768393696068,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 79.49494205406789,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "rayleigh",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.013683459259667428,
+                "geomean": 0.013656710897353506,
+                "minimum": 0.011451285727837367,
+                "maximum": 0.016529382999721138
+              },
+              "E_logp": {
+                "median": 2.313638167491087,
+                "geomean": 2.357987936898735,
+                "minimum": 1.6551075815166734,
+                "maximum": 2.9938278617817815
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.011875494056880154,
+                "geomean": 0.011585094453185929,
+                "minimum": 0.009965986792122716,
+                "maximum": 0.012770730936222122
+              },
+              "E_logp": {
+                "median": 3.617119522281387,
+                "geomean": 3.6698360065213205,
+                "minimum": 2.814248122788266,
+                "maximum": 4.345320738217474
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.012479735885457284,
+                "geomean": 0.012189947805683608,
+                "minimum": 0.01018022973316942,
+                "maximum": 0.014219198822169106
+              },
+              "E_logp": {
+                "median": 0.7141107936748934,
+                "geomean": 0.709941048813155,
+                "minimum": 0.6226369076811186,
+                "maximum": 0.7802808426273259
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": 11.171826322053668,
+                "wins": 12,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 69.92140451474428,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -3.870200896902598,
+                "wins": 1,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 80.91482393539773,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "bouc_wen",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.02887045984645719,
+                "geomean": 0.029195986083051875,
+                "minimum": 0.027378941952710612,
+                "maximum": 0.033848383763314865
+              },
+              "E_logp": {
+                "median": 5.819388801296629,
+                "geomean": 5.828535558469835,
+                "minimum": 5.629719304466742,
+                "maximum": 6.1863064206583696
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.026303747296295667,
+                "geomean": 0.026658289558738033,
+                "minimum": 0.025005951677971205,
+                "maximum": 0.031015912896407347
+              },
+              "E_logp": {
+                "median": 5.655029122641615,
+                "geomean": 5.656876059856999,
+                "minimum": 5.347570302560794,
+                "maximum": 6.078989679129698
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.0373684932445256,
+                "geomean": 0.037521843617505456,
+                "minimum": 0.03367566124827589,
+                "maximum": 0.04627688407556391
+              },
+              "E_logp": {
+                "median": 1.7748838371842897,
+                "geomean": 1.7707111028978706,
+                "minimum": 1.646249416309496,
+                "maximum": 1.938987239945894
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -27.149312994330742,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 69.75397207382568,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -39.75249358003256,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 68.78559194659118,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "budget": 100000,
+      "is_fraction": 0.2,
+      "Npf": 80000,
+      "Nis": 20000,
+      "score": 0.08974376021325751,
+      "geomean_E_p": 0.005924563219064662,
+      "geomean_E_logp": 1.3594154031976338,
+      "cases": 48,
+      "model_results": [
+        {
+          "model": "ou1d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.0003153242949018454,
+                "geomean": 0.0003156088013053838,
+                "minimum": 0.00031484232713756955,
+                "maximum": 0.0003173342230728846
+              },
+              "E_logp": {
+                "median": 4.726439538155398,
+                "geomean": 4.7009473508867945,
+                "minimum": 4.41293693421066,
+                "maximum": 4.774006332640819
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.0009497202074273739,
+                "geomean": 0.0009500685482335844,
+                "minimum": 0.0009490256776014281,
+                "maximum": 0.0009519271694860136
+              },
+              "E_logp": {
+                "median": 4.365121665179256,
+                "geomean": 4.335875778356029,
+                "minimum": 4.024595836162605,
+                "maximum": 4.407909707136439
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.0009726889326027261,
+                "geomean": 0.0009898391449443761,
+                "minimum": 0.0009398395505807322,
+                "maximum": 0.001101440172140148
+              },
+              "E_logp": {
+                "median": 1.5295477264083068,
+                "geomean": 1.5331773954697105,
+                "minimum": 0.6112329270818289,
+                "maximum": 3.545412394485732
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -208.62454580126445,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 67.73756358804998,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -2.4541376626969424,
+                "wins": 2,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 65.08471105359939,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "ou2d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.0007260329311002552,
+                "geomean": 0.0007084145626764918,
+                "minimum": 0.0005528024534488885,
+                "maximum": 0.0007626732568623255
+              },
+              "E_logp": {
+                "median": 7.660849889941087,
+                "geomean": 7.66089488398377,
+                "minimum": 7.603797582660981,
+                "maximum": 7.717084066373033
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.0027724989195051864,
+                "geomean": 0.002815274036914096,
+                "minimum": 0.002725968234465052,
+                "maximum": 0.0030771953046544215
+              },
+              "E_logp": {
+                "median": 6.861363794817418,
+                "geomean": 6.861716998470969,
+                "minimum": 6.729426075616643,
+                "maximum": 6.9694830820168265
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.0044427927183243905,
+                "geomean": 0.004460293939121235,
+                "minimum": 0.004212138884222954,
+                "maximum": 0.004785346024476097
+              },
+              "E_logp": {
+                "median": 1.5924498693501106,
+                "geomean": 1.5766845127547269,
+                "minimum": 1.064406880733191,
+                "maximum": 2.2771877360195387
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -511.1953109076836,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 79.17694665426026,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -57.50366825375971,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 76.73909251848568,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "rayleigh",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.013250909923069633,
+                "geomean": 0.013268265237612946,
+                "minimum": 0.011147543375620973,
+                "maximum": 0.016028568769071407
+              },
+              "E_logp": {
+                "median": 2.281335013175716,
+                "geomean": 2.298065670546947,
+                "minimum": 1.6560479666787626,
+                "maximum": 2.8375250762380677
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.012013589121072615,
+                "geomean": 0.011738376087350703,
+                "minimum": 0.010130789480827266,
+                "maximum": 0.012991590843939041
+              },
+              "E_logp": {
+                "median": 3.8839604740893985,
+                "geomean": 3.9413223504995427,
+                "minimum": 3.2950409187168206,
+                "maximum": 4.470733508737702
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.011490140324075627,
+                "geomean": 0.011190082034650072,
+                "minimum": 0.00948653565977383,
+                "maximum": 0.012598746177944792
+              },
+              "E_logp": {
+                "median": 0.7753824686622406,
+                "geomean": 0.7632788781815407,
+                "minimum": 0.6543970296637148,
+                "maximum": 0.8460650264166741
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": 15.536404850981517,
+                "wins": 12,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 66.16162846418467,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": 4.36432999402987,
+                "wins": 12,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 80.69305789030064,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "bouc_wen",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.027062984685430565,
+                "geomean": 0.027083777462102606,
+                "minimum": 0.026118930007354182,
+                "maximum": 0.029778071589506017
+              },
+              "E_logp": {
+                "median": 5.563461574682039,
+                "geomean": 5.560824518744207,
+                "minimum": 5.338821373660564,
+                "maximum": 5.841133256214928
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.02455752095466468,
+                "geomean": 0.024651319054821395,
+                "minimum": 0.023790027248752954,
+                "maximum": 0.02721399312441489
+              },
+              "E_logp": {
+                "median": 4.811209295260555,
+                "geomean": 4.832268994750041,
+                "minimum": 4.633936480877569,
+                "maximum": 5.269723699243099
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.024732578980139253,
+                "geomean": 0.024938135301161575,
+                "minimum": 0.023551603790759806,
+                "maximum": 0.02828145464777033
+              },
+              "E_logp": {
+                "median": 1.8527808729164008,
+                "geomean": 1.8509227445241037,
+                "minimum": 1.7541623423535169,
+                "maximum": 1.9675861579458989
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": 8.019571449834457,
+                "wins": 12,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 66.8758135249007,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -1.02195044715514,
+                "wins": 2,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 61.7361022476119,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "budget": 100000,
+      "is_fraction": 0.5,
+      "Npf": 50000,
+      "Nis": 50000,
+      "score": 0.08622834696301761,
+      "geomean_E_p": 0.006482514929672735,
+      "geomean_E_logp": 1.146981981628836,
+      "cases": 48,
+      "model_results": [
+        {
+          "model": "ou1d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.0003153242949018454,
+                "geomean": 0.0003156088013053838,
+                "minimum": 0.00031484232713756955,
+                "maximum": 0.0003173342230728846
+              },
+              "E_logp": {
+                "median": 4.726439538155398,
+                "geomean": 4.7009473508867945,
+                "minimum": 4.41293693421066,
+                "maximum": 4.774006332640819
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.0009497202074273739,
+                "geomean": 0.0009500685482335844,
+                "minimum": 0.0009490256776014281,
+                "maximum": 0.0009519271694860136
+              },
+              "E_logp": {
+                "median": 4.365121665179256,
+                "geomean": 4.335875778356029,
+                "minimum": 4.024595836162605,
+                "maximum": 4.407909707136439
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.0012966336380794764,
+                "geomean": 0.0013073956407085854,
+                "minimum": 0.0012719446157370509,
+                "maximum": 0.0014057220611377156
+              },
+              "E_logp": {
+                "median": 1.2762704467610628,
+                "geomean": 1.1013024242311298,
+                "minimum": 0.3595499735855378,
+                "maximum": 2.998474750558128
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -310.5316690045627,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 72.88512644515927,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -36.532296705574154,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 70.5899102248939,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "ou2d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.0007260329311002552,
+                "geomean": 0.0007084145626764918,
+                "minimum": 0.0005528024534488885,
+                "maximum": 0.0007626732568623255
+              },
+              "E_logp": {
+                "median": 7.660849889941087,
+                "geomean": 7.66089488398377,
+                "minimum": 7.603797582660981,
+                "maximum": 7.717084066373033
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.0027724989195051864,
+                "geomean": 0.002815274036914096,
+                "minimum": 0.002725968234465052,
+                "maximum": 0.0030771953046544215
+              },
+              "E_logp": {
+                "median": 6.861363794817418,
+                "geomean": 6.861716998470969,
+                "minimum": 6.729426075616643,
+                "maximum": 6.9694830820168265
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.0045160460077974494,
+                "geomean": 0.004577213378617371,
+                "minimum": 0.004401328534079805,
+                "maximum": 0.004953269784618857
+              },
+              "E_logp": {
+                "median": 1.3534337882237082,
+                "geomean": 1.2964468894703098,
+                "minimum": 0.7561548713492767,
+                "maximum": 2.3002460302135557
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -527.6478249502932,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 82.32792562974677,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -62.621265633833545,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 80.23003864020461,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "rayleigh",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.013250909923069633,
+                "geomean": 0.013268265237612946,
+                "minimum": 0.011147543375620973,
+                "maximum": 0.016028568769071407
+              },
+              "E_logp": {
+                "median": 2.281335013175716,
+                "geomean": 2.298065670546947,
+                "minimum": 1.6560479666787626,
+                "maximum": 2.8375250762380677
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.012013589121072615,
+                "geomean": 0.011738376087350703,
+                "minimum": 0.010130789480827266,
+                "maximum": 0.012991590843939041
+              },
+              "E_logp": {
+                "median": 3.8839604740893985,
+                "geomean": 3.9413223504995427,
+                "minimum": 3.2950409187168206,
+                "maximum": 4.470733508737702
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.011519326904075719,
+                "geomean": 0.011216607404237394,
+                "minimum": 0.00950497009175638,
+                "maximum": 0.012543944437686772
+              },
+              "E_logp": {
+                "median": 0.7060598612979219,
+                "geomean": 0.69986668043611,
+                "minimum": 0.6190891122454752,
+                "maximum": 0.7741157436852149
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": 14.877434744114487,
+                "wins": 12,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 69.32855587559021,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": 4.116496303973449,
+                "wins": 12,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 82.15349621127284,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "bouc_wen",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.027062984685430565,
+                "geomean": 0.027083777462102606,
+                "minimum": 0.026118930007354182,
+                "maximum": 0.029778071589506017
+              },
+              "E_logp": {
+                "median": 5.563461574682039,
+                "geomean": 5.560824518744207,
+                "minimum": 5.338821373660564,
+                "maximum": 5.841133256214928
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.02455752095466468,
+                "geomean": 0.024651319054821395,
+                "minimum": 0.023790027248752954,
+                "maximum": 0.02721399312441489
+              },
+              "E_logp": {
+                "median": 4.811209295260555,
+                "geomean": 4.832268994750041,
+                "minimum": 4.633936480877569,
+                "maximum": 5.269723699243099
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.025981760574857217,
+                "geomean": 0.02630900310039387,
+                "minimum": 0.024655778887972917,
+                "maximum": 0.03067250885091186
+              },
+              "E_logp": {
+                "median": 1.7325414828996921,
+                "geomean": 1.7320073817825026,
+                "minimum": 1.5745523033613338,
+                "maximum": 1.938350913456236
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": 4.086627978438978,
+                "wins": 9,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 69.06896382422511,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -5.951442456999079,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 64.25158724185845,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "budget": 100000,
+      "is_fraction": 0.8,
+      "Npf": 20000,
+      "Nis": 80000,
+      "score": 0.09146238805025847,
+      "geomean_E_p": 0.0079376323809742,
+      "geomean_E_logp": 1.053887107181622,
+      "cases": 48,
+      "model_results": [
+        {
+          "model": "ou1d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.0003153242949018454,
+                "geomean": 0.0003156088013053838,
+                "minimum": 0.00031484232713756955,
+                "maximum": 0.0003173342230728846
+              },
+              "E_logp": {
+                "median": 4.726439538155398,
+                "geomean": 4.7009473508867945,
+                "minimum": 4.41293693421066,
+                "maximum": 4.774006332640819
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.0009497202074273739,
+                "geomean": 0.0009500685482335844,
+                "minimum": 0.0009490256776014281,
+                "maximum": 0.0009519271694860136
+              },
+              "E_logp": {
+                "median": 4.365121665179256,
+                "geomean": 4.335875778356029,
+                "minimum": 4.024595836162605,
+                "maximum": 4.407909707136439
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.0018783445044423927,
+                "geomean": 0.0018804954284254343,
+                "minimum": 0.0018431428283568658,
+                "maximum": 0.001933317128699077
+              },
+              "E_logp": {
+                "median": 1.0316480370364967,
+                "geomean": 0.9543609643437597,
+                "minimum": 0.29918330124360437,
+                "maximum": 2.892572357243818
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -495.68754502255734,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 78.16399861525669,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -97.63131124847936,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 76.36819560074005,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "ou2d",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.0007260329311002552,
+                "geomean": 0.0007084145626764918,
+                "minimum": 0.0005528024534488885,
+                "maximum": 0.0007626732568623255
+              },
+              "E_logp": {
+                "median": 7.660849889941087,
+                "geomean": 7.66089488398377,
+                "minimum": 7.603797582660981,
+                "maximum": 7.717084066373033
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.0027724989195051864,
+                "geomean": 0.002815274036914096,
+                "minimum": 0.002725968234465052,
+                "maximum": 0.0030771953046544215
+              },
+              "E_logp": {
+                "median": 6.861363794817418,
+                "geomean": 6.861716998470969,
+                "minimum": 6.729426075616643,
+                "maximum": 6.9694830820168265
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.005813803818242848,
+                "geomean": 0.0058887586575586395,
+                "minimum": 0.005648239727024146,
+                "maximum": 0.006387602783881751
+              },
+              "E_logp": {
+                "median": 1.1461192979354067,
+                "geomean": 1.1468953727312392,
+                "minimum": 0.7109496629769616,
+                "maximum": 1.957155695429308
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -692.3977062379637,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 85.03499565093817,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -108.83693435096937,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 83.25839157887265,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "rayleigh",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.013250909923069633,
+                "geomean": 0.013268265237612946,
+                "minimum": 0.011147543375620973,
+                "maximum": 0.016028568769071407
+              },
+              "E_logp": {
+                "median": 2.281335013175716,
+                "geomean": 2.298065670546947,
+                "minimum": 1.6560479666787626,
+                "maximum": 2.8375250762380677
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.012013589121072615,
+                "geomean": 0.011738376087350703,
+                "minimum": 0.010130789480827266,
+                "maximum": 0.012991590843939041
+              },
+              "E_logp": {
+                "median": 3.8839604740893985,
+                "geomean": 3.9413223504995427,
+                "minimum": 3.2950409187168206,
+                "maximum": 4.470733508737702
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.011794262504305077,
+                "geomean": 0.011491572691883759,
+                "minimum": 0.00967503269750532,
+                "maximum": 0.01300483661772541
+              },
+              "E_logp": {
+                "median": 0.6710447353477869,
+                "geomean": 0.6694284045962193,
+                "minimum": 0.5901897874428733,
+                "maximum": 0.7563141839632664
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": 13.512942409616462,
+                "wins": 12,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 71.00874780789414,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": 2.104907246603749,
+                "wins": 8,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 83.21390113129547,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        },
+        {
+          "model": "bouc_wen",
+          "methods": {
+            "conventional": {
+              "E_p": {
+                "median": 0.027062984685430565,
+                "geomean": 0.027083777462102606,
+                "minimum": 0.026118930007354182,
+                "maximum": 0.029778071589506017
+              },
+              "E_logp": {
+                "median": 5.563461574682039,
+                "geomean": 5.560824518744207,
+                "minimum": 5.338821373660564,
+                "maximum": 5.841133256214928
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median": 0.02455752095466468,
+                "geomean": 0.024651319054821395,
+                "minimum": 0.023790027248752954,
+                "maximum": 0.02721399312441489
+              },
+              "E_logp": {
+                "median": 4.811209295260555,
+                "geomean": 4.832268994750041,
+                "minimum": 4.633936480877569,
+                "maximum": 5.269723699243099
+              }
+            },
+            "sipf": {
+              "E_p": {
+                "median": 0.030161607198621626,
+                "geomean": 0.031195246316569655,
+                "minimum": 0.027834333046504196,
+                "maximum": 0.03756921377624293
+              },
+              "E_logp": {
+                "median": 1.6689305716596299,
+                "geomean": 1.683587770425458,
+                "minimum": 1.5525741712748362,
+                "maximum": 1.887496121096584
+              }
+            }
+          },
+          "paired_comparisons": {
+            "conventional": {
+              "E_p": {
+                "median_reduction_percent": -11.927043135093706,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 70.36849677811998,
+                "wins": 12,
+                "cases": 12
+              }
+            },
+            "peak_tail": {
+              "E_p": {
+                "median_reduction_percent": -23.511793460026553,
+                "wins": 0,
+                "cases": 12
+              },
+              "E_logp": {
+                "median_reduction_percent": 65.74724656155301,
+                "wins": 12,
+                "cases": 12
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "selection_rule": "Minimize SIPF geometric mean over both error metrics after averaging three repeats within each of all 48 cases. One global B,r. All declared configurations must be complete."
+}

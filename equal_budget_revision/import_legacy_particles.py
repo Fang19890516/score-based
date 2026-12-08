@@ -9,14 +9,15 @@ Auxiliary reuse is disabled unless explicitly requested. Source equivalence is
 independently checked against recovered original files; source metadata does
 not claim that the original software environment was recorded.
 
-Attestation JSON keys::
+Attestation JSON keys (recovered original_models.py and original_solver.py
+must be beside the attestation)::
 
-  {"reviewed_equivalent": true,
-   "legacy_core_hash": "6d9f6ec39d97c728822e42cb4e0fd6f2d3556e026e68e68b3307a1ff51f910df",
+  {"legacy_core_hash": "6d9f6ec39d97c728822e42cb4e0fd6f2d3556e026e68e68b3307a1ff51f910df",
    "source_commit": "1a0d608466d7cf57bb7f2cc4fce0a2174c315e9e",
    "current_core_hash": "<actual current models.py + solver.py digest>",
-   "equivalence_basis": "<review evidence; no claim that unequal byte hashes match>",
-   "auxiliary_rng_environment_equivalent": false}
+   "attestation": "<source retrieval and equivalence evidence>",
+   "files": {"models.py": {"old_sha256": "...", "current_sha256": "..."},
+             "solver.py": {"old_sha256": "...", "current_sha256": "..."}}}
 
 Do not import after analysis has started: analysis caches do not bind particle
 payload digests. Imports never replace an existing checkpoint. Production may
