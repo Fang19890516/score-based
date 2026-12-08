@@ -1,0 +1,34 @@
+{
+  "version": "2026-12-08-two-branch-SIPF",
+  "architecture": "Peak-tail PF plus independent controlled SDE, with Girsanov weighting and reporting-time calibrated density fusion",
+  "baseline_source": "Section 2 supplied in this conversation; repository notebook and earlier fixed-weight archive are not treated as this implementation",
+  "models": ["ou1d", "ou2d", "rayleigh", "bouc_wen"],
+  "cases_per_model": 12,
+  "repeats": 3,
+  "seed_base": 202612080,
+  "pf_dt": 0.01,
+  "sde_dt": 0.01,
+  "reference_dt": 0.0025,
+  "reference_count": 1000000,
+  "reference_blocks": 8,
+  "reference_max_relative_standard_error": 0.25,
+  "tail_relative_density_interval": [0.0001, 0.01],
+  "active_relative_density_min": 0.000001,
+  "pf_integrator": "RK4, reconstructing score at each stage",
+  "sde_integrator": "Euler-Maruyama using simultaneous old-state drift",
+  "score_bandwidth_multipliers": {"conventional": 1.0, "narrow": 0.85, "wide": 1.75},
+  "score_blend_relative_density_interval": [0.001, 0.1],
+  "proposal": {"kappa": 1.2, "v_s": 0.25},
+  "overlap_weights": "chi*(1-chi), with 10th-90th percentile trimming of log-ratios when at least 20 cells are available",
+  "notes": [
+    "PF masses remain uniform and fixed; auxiliary likelihood weights evolve.",
+    "PF initial samples are shared between conventional and peak-tail methods.",
+    "SIPF uses the first Nis trajectories of the independent Ntotal controlled-SDE ensemble; slicing independent SDE samples is valid.",
+    "IS-only uses the complete controlled ensemble at the same total count as SIPF and MCS.",
+    "Nonlinear references use independent random streams and finer steps.",
+    "All parameter arrays, thresholds and primary settings are fixed before production runs.",
+    "A fourth-order ODE integrator is not a claim of fourth-order total density accuracy.",
+    "Output fusion is not fed back into PF propagation."
+  ]
+}
+

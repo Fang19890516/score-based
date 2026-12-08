@@ -1,0 +1,18 @@
+{
+  "source_commit": "1a0d608466d7cf57bb7f2cc4fce0a2174c315e9e",
+  "legacy_core_hash": "6d9f6ec39d97c728822e42cb4e0fd6f2d3556e026e68e68b3307a1ff51f910df",
+  "current_core_hash": "9058f49fdd73d06f2b55eb77e622e8e431f5e57b95f7c0fd0653d730b347bcac",
+  "attestation": "Original source retrieved from pinned commit, individual SHA256 matches saved executed-release manifest; concatenated core hash matches legacy metadata; ASTs equal to current source. Only whitespace differs.",
+  "files": {
+    "models.py": {
+      "old_sha256": "279cbeb03e035b70bd4bec7c3bf5904905291cb26ea4c415ed89aae1349ee645",
+      "current_sha256": "1bc783ca214349020a1218805a39843ecc2d0fedc18e39d5350a547e7664e9a3",
+      "ast_equal": true
+    },
+    "solver.py": {
+      "old_sha256": "ecb8266e8cadc69eaf48ad4b0864cdf0024f13d740261cc445f4a1134fa0cec5",
+      "current_sha256": "e2fdcd4731a4376b7a66ec70db910499eed7d87a4cd3e89149778cf9688e147d",
+      "ast_equal": true
+    }
+  }
+}
