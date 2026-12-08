@@ -1,0 +1,510 @@
+{
+  "version": "2026-12-08-two-branch-SIPF-validation",
+  "started_at_utc": "2026-12-08T03:04:02.990121+00:00",
+  "settings": {
+    "quick": true,
+    "nonlinear": false,
+    "nonlinear_models": [
+      "rayleigh",
+      "bouc_wen"
+    ],
+    "sde_particles": 50000,
+    "score_particles": 5000,
+    "pf_particles": 2000,
+    "nonlinear_particles": 3000,
+    "output": "results/validation_quick.json"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "checks": [
+    {
+      "name": "exact_ou_moments_and_density_normalization",
+      "status": "passed",
+      "details": {
+        "ou1d": [
+          {
+            "t": 0.0,
+            "mean": 0.13,
+            "variance": 0.010000000000000002
+          },
+          {
+            "t": 0.125,
+            "mean": 0.12521527430370685,
+            "variance": 0.011987054125964798
+          },
+          {
+            "t": 1.0,
+            "mean": 0.09630636868862333,
+            "variance": 0.022407680007414273
+          },
+          {
+            "t": 10.0,
+            "mean": 0.006472318887822313,
+            "variance": 0.037431834315141674
+          }
+        ],
+        "ou2d": [
+          {
+            "t": 0.0,
+            "maximum_mean_error": 0.0,
+            "maximum_covariance_error": 0.0
+          },
+          {
+            "t": 0.125,
+            "maximum_mean_error": 1.3877787807814457e-17,
+            "maximum_covariance_error": 4.735795089416683e-16
+          },
+          {
+            "t": 1.25,
+            "maximum_mean_error": 2.869015788831142e-15,
+            "maximum_covariance_error": 6.49445774936197e-14
+          },
+          {
+            "t": 8.0,
+            "maximum_mean_error": 1.6150275561344074e-15,
+            "maximum_covariance_error": 1.1368401879596757e-14
+          }
+        ],
+        "exact_density_normalization": {
+          "ou1d": {
+            "grid": [
+              1001
+            ],
+            "mass": 1.0000000000000218
+          },
+          "ou2d": {
+            "grid": [
+              161,
+              161
+            ],
+            "mass": 0.9999999999999913
+          }
+        }
+      },
+      "runtime_seconds": 0.031838756000070134
+    },
+    {
+      "name": "zero_control_likelihood_identity",
+      "status": "passed",
+      "details": {
+        "N": 2048,
+        "dt": 0.005,
+        "final_time": 0.25,
+        "maximum_state_difference": 0.0,
+        "maximum_abs_logweight": 0.0
+      },
+      "runtime_seconds": 0.01134932300010405
+    },
+    {
+      "name": "girsanov_ou1d_weighted_moments",
+      "status": "passed",
+      "details": {
+        "model": "ou1d",
+        "N": 50000,
+        "dt": 0.005,
+        "final_time": 1.0,
+        "seed": 2026120821,
+        "target": "exact Gaussian moments of the Euler-discretized physical OU chain",
+        "confidence_rule": "each unnormalized likelihood-weighted observable within five empirical SE",
+        "raw_likelihood_mean": 0.9994631100886199,
+        "ESS": 40596.03669843151,
+        "ESS_ratio": 0.8119207339686302,
+        "checks": [
+          {
+            "observable": "likelihood_mean",
+            "target": 1.0,
+            "unnormalized_estimate": 0.9994631100886199,
+            "empirical_standard_error": 0.0021512939431235344,
+            "discrepancy_in_SE": -0.2495660405200578,
+            "self_normalized_estimate": 1.0000000000000002
+          },
+          {
+            "observable": "mean_0",
+            "target": 0.0,
+            "unnormalized_estimate": -0.0003933807376120567,
+            "empirical_standard_error": 0.000586156794256471,
+            "discrepancy_in_SE": -0.6711186178623978,
+            "self_normalized_estimate": -0.000393592053214627
+          },
+          {
+            "observable": "second_moment_0_0",
+            "target": 0.022427182973311678,
+            "unnormalized_estimate": 0.022352937700665584,
+            "empirical_standard_error": 7.037351304556598e-05,
+            "discrepancy_in_SE": -1.055017284671022,
+            "self_normalized_estimate": 0.02236494521411962
+          }
+        ],
+        "solver_metadata": {
+          "model": "ou1d",
+          "N": 50000,
+          "method": "controlled_IS",
+          "seed": 2026120821,
+          "initial_rng": "numpy.default_rng",
+          "wiener_rng": "Numba NumPy MT19937",
+          "wiener_seed": 3715592560,
+          "dt": 0.005,
+          "runtime_seconds": 0.6043864529992788,
+          "integrator": "Euler--Maruyama",
+          "controlled": true,
+          "kappa": 1.2,
+          "vs": 0.25,
+          "control": "kappa/sqrt(T)*tanh(active_coordinate/vs)",
+          "weights_fixed": false,
+          "likelihood_diagnostics": [
+            {
+              "raw_likelihood_mean": 0.9994631100886194,
+              "ESS": 40596.03669843149,
+              "ESS_ratio": 0.8119207339686297
+            }
+          ],
+          "particle_clipping": false,
+          "boundary_reflection": false,
+          "numerical_failure_bound": 1000000.0,
+          "likelihood_update": "-theta_n*dW_n-.5*theta_n^2*dt; same increment as proposal"
+        }
+      },
+      "runtime_seconds": 0.6075486210002055
+    },
+    {
+      "name": "girsanov_ou2d_weighted_moments",
+      "status": "passed",
+      "details": {
+        "model": "ou2d",
+        "N": 50000,
+        "dt": 0.005,
+        "final_time": 1.0,
+        "seed": 2026120822,
+        "target": "exact Gaussian moments of the Euler-discretized physical OU chain",
+        "confidence_rule": "each unnormalized likelihood-weighted observable within five empirical SE",
+        "raw_likelihood_mean": 1.0010264540138512,
+        "ESS": 41008.077644128694,
+        "ESS_ratio": 0.8201615528825739,
+        "checks": [
+          {
+            "observable": "likelihood_mean",
+            "target": 1.0,
+            "unnormalized_estimate": 1.0010264540138512,
+            "empirical_standard_error": 0.002096314624072955,
+            "discrepancy_in_SE": 0.4896469270709196,
+            "self_normalized_estimate": 1.0
+          },
+          {
+            "observable": "mean_0",
+            "target": 0.0,
+            "unnormalized_estimate": 8.59297279541674e-05,
+            "empirical_standard_error": 0.0005540753196638927,
+            "discrepancy_in_SE": 0.15508672720938588,
+            "self_normalized_estimate": 8.584161548339924e-05
+          },
+          {
+            "observable": "mean_1",
+            "target": 0.0,
+            "unnormalized_estimate": 0.0006273417598290513,
+            "empirical_standard_error": 0.0005423148582717246,
+            "discrepancy_in_SE": 1.1567851226283832,
+            "self_normalized_estimate": 0.0006266984826560545
+          },
+          {
+            "observable": "second_moment_0_0",
+            "target": 0.014850494588639651,
+            "unnormalized_estimate": 0.015046745686820275,
+            "empirical_standard_error": 8.523691322881583e-05,
+            "discrepancy_in_SE": 2.3024191133458003,
+            "self_normalized_estimate": 0.015031316731427831
+          },
+          {
+            "observable": "second_moment_0_1",
+            "target": 0.005168441153838989,
+            "unnormalized_estimate": 0.005200491266487708,
+            "empirical_standard_error": 5.893080726593995e-05,
+            "discrepancy_in_SE": 0.5438600646362387,
+            "self_normalized_estimate": 0.005195158675013147
+          },
+          {
+            "observable": "second_moment_1_1",
+            "target": 0.01807598487071957,
+            "unnormalized_estimate": 0.018075036823177074,
+            "empirical_standard_error": 6.605289703056902e-05,
+            "discrepancy_in_SE": -0.014352853320818152,
+            "self_normalized_estimate": 0.018056502653552218
+          }
+        ],
+        "solver_metadata": {
+          "model": "ou2d",
+          "N": 50000,
+          "method": "controlled_IS",
+          "seed": 2026120822,
+          "initial_rng": "numpy.default_rng",
+          "wiener_rng": "Numba NumPy MT19937",
+          "wiener_seed": 3715592563,
+          "dt": 0.005,
+          "runtime_seconds": 0.6519753839993427,
+          "integrator": "Euler--Maruyama",
+          "controlled": true,
+          "kappa": 1.2,
+          "vs": 0.25,
+          "control": "kappa/sqrt(T)*tanh(active_coordinate/vs)",
+          "weights_fixed": false,
+          "likelihood_diagnostics": [
+            {
+              "raw_likelihood_mean": 1.0010264540138507,
+              "ESS": 41008.07764412865,
+              "ESS_ratio": 0.820161552882573
+            }
+          ],
+          "particle_clipping": false,
+          "boundary_reflection": false,
+          "numerical_failure_bound": 1000000.0,
+          "likelihood_update": "-theta_n*dW_n-.5*theta_n^2*dt; same increment as proposal"
+        }
+      },
+      "runtime_seconds": 0.6570336419999876
+    },
+    {
+      "name": "central_gaussian_active_score",
+      "status": "passed",
+      "details": {
+        "checks": [
+          {
+            "dim": 1,
+            "method": "conventional",
+            "N": 5000,
+            "grid": 401,
+            "central_probability": 0.95,
+            "selected_particles": 4775,
+            "central_score_relative_RMSE": 0.1665247473336715,
+            "sanity_threshold": 0.5,
+            "diagnostics": {
+              "field_evaluations": 1,
+              "minimum_kernel_sigma_in_cells": 7.282256812104315,
+              "minimum_mesh_mass": 0.9999999999999999,
+              "maximum_abs_active_score": 8.05756043391756
+            }
+          },
+          {
+            "dim": 1,
+            "method": "peak_tail",
+            "N": 5000,
+            "grid": 401,
+            "central_probability": 0.95,
+            "selected_particles": 4775,
+            "central_score_relative_RMSE": 0.20088965621903082,
+            "sanity_threshold": 0.5,
+            "diagnostics": {
+              "field_evaluations": 1,
+              "minimum_kernel_sigma_in_cells": 6.189918290288667,
+              "minimum_mesh_mass": 0.9999999999999996,
+              "maximum_abs_active_score": 6.497561984225296
+            }
+          },
+          {
+            "dim": 2,
+            "method": "conventional",
+            "N": 5000,
+            "grid": 129,
+            "central_probability": 0.95,
+            "selected_particles": 4750,
+            "central_score_relative_RMSE": 0.2027429029983146,
+            "sanity_threshold": 0.5,
+            "diagnostics": {
+              "field_evaluations": 1,
+              "minimum_kernel_sigma_in_cells": 3.095387104156104,
+              "minimum_mesh_mass": 1.0,
+              "maximum_abs_active_score": 7.973896656145479
+            }
+          },
+          {
+            "dim": 2,
+            "method": "peak_tail",
+            "N": 5000,
+            "grid": 129,
+            "central_probability": 0.95,
+            "selected_particles": 4750,
+            "central_score_relative_RMSE": 0.27106172444744614,
+            "sanity_threshold": 0.5,
+            "diagnostics": {
+              "field_evaluations": 1,
+              "minimum_kernel_sigma_in_cells": 2.366599185945229,
+              "minimum_mesh_mass": 0.999999998566939,
+              "maximum_abs_active_score": 7.375916466107646
+            }
+          }
+        ],
+        "note": "Finite-sample KDE-score sanity checks, not production error bounds"
+      },
+      "runtime_seconds": 0.01037595700017846
+    },
+    {
+      "name": "finite_pf_mass_and_exact_score_transport",
+      "status": "passed",
+      "details": {
+        "ordinary_PF": [
+          {
+            "method": "conventional",
+            "N": 2000,
+            "dt": 0.01,
+            "grid": 257,
+            "final_mean": [
+              0.0009409220765371766
+            ],
+            "final_covariance": [
+              [
+                0.016668512578642408
+              ]
+            ],
+            "exact_mean": [
+              0.0
+            ],
+            "exact_covariance": [
+              [
+                0.01712749893125276
+              ]
+            ],
+            "covariance_relative_error": 0.02679821230482368,
+            "solver_metadata": {
+              "model": "ou1d",
+              "N": 2000,
+              "method": "conventional",
+              "seed": 2026120841,
+              "dt": 0.01,
+              "grid": 257,
+              "runtime_seconds": 0.05647217600017029,
+              "ESS": 2000.0,
+              "weights_fixed": true,
+              "particle_clipping": false,
+              "boundary_reflection": false,
+              "numerical_failure_bound": 1000000.0,
+              "integrator": "RK4",
+              "score_refresh": "every RK4 stage",
+              "exact_score": false,
+              "score_reconstruction": "full-covariance whitened CIC Gaussian KDE; derivative-of-Gaussian; linear interpolation",
+              "settings": {
+                "conventional_bandwidth_scale": 1.0,
+                "narrow_bandwidth_scale": 0.85,
+                "wide_bandwidth_scale": 1.75,
+                "blend_core_relative_peak": 0.1,
+                "blend_tail_relative_peak": 0.001,
+                "relative_density_floor": 1e-10,
+                "kernel_truncate": 4.0
+              },
+              "field_evaluations": 200,
+              "minimum_kernel_sigma_in_cells": 5.598013818589582,
+              "minimum_mesh_mass": 0.9999999999999996,
+              "maximum_abs_active_score": 40.869259313461896
+            }
+          },
+          {
+            "method": "peak_tail",
+            "N": 2000,
+            "dt": 0.01,
+            "grid": 257,
+            "final_mean": [
+              0.0009074742323888943
+            ],
+            "final_covariance": [
+              [
+                0.016760850036711728
+              ]
+            ],
+            "exact_mean": [
+              0.0
+            ],
+            "exact_covariance": [
+              [
+                0.01712749893125276
+              ]
+            ],
+            "covariance_relative_error": 0.021407030647773294,
+            "solver_metadata": {
+              "model": "ou1d",
+              "N": 2000,
+              "method": "peak_tail",
+              "seed": 2026120841,
+              "dt": 0.01,
+              "grid": 257,
+              "runtime_seconds": 0.07983711700035201,
+              "ESS": 2000.0,
+              "weights_fixed": true,
+              "particle_clipping": false,
+              "boundary_reflection": false,
+              "numerical_failure_bound": 1000000.0,
+              "integrator": "RK4",
+              "score_refresh": "every RK4 stage",
+              "exact_score": false,
+              "score_reconstruction": "full-covariance whitened CIC Gaussian KDE; derivative-of-Gaussian; linear interpolation",
+              "settings": {
+                "conventional_bandwidth_scale": 1.0,
+                "narrow_bandwidth_scale": 0.85,
+                "wide_bandwidth_scale": 1.75,
+                "blend_core_relative_peak": 0.1,
+                "blend_tail_relative_peak": 0.001,
+                "relative_density_floor": 1e-10,
+                "kernel_truncate": 4.0
+              },
+              "field_evaluations": 200,
+              "minimum_kernel_sigma_in_cells": 4.513120676459726,
+              "minimum_mesh_mass": 0.9999999972286683,
+              "maximum_abs_active_score": 38.73944654604195
+            }
+          }
+        ],
+        "exact_score_transport_map_relative_error": 1.3238381664921678e-10,
+        "exact_score_transport_map_tolerance": 1e-06
+      },
+      "runtime_seconds": 0.1441714160000629
+    },
+    {
+      "name": "reporting_schedule_and_fusion_purity",
+      "status": "passed",
+      "details": {
+        "N": 1500,
+        "report_schedules": [
+          [
+            0.2
+          ],
+          [
+            0.0,
+            0.1,
+            0.2
+          ]
+        ],
+        "terminal_states_identical": true,
+        "reporting_inputs_unchanged": true,
+        "fused_mass": 0.9999999999999999,
+        "fusion_diagnostics": {
+          "alpha": 0.9353062511522694,
+          "log_alpha": -0.06688126198407864,
+          "C": 1.0002338354284719,
+          "core_mass": 1.00000002860802,
+          "tail_mass": 1.0000000572202494,
+          "fused_mass": 0.9999999999999999,
+          "overlap_cells": 62,
+          "retained_overlap_cells": 48,
+          "core_region_cells": 101,
+          "tail_region_cells": 638,
+          "overlap_rule": "chi*(1-chi); 10th--90th percentile log-ratio trim if >=20 cells",
+          "gamma_c": 0.1,
+          "gamma_t": 0.001
+        },
+        "note": "The auxiliary Gaussian samples test purity of reconstruction, not the Girsanov sampler"
+      },
+      "runtime_seconds": 0.0537302720003936
+    }
+  ],
+  "interpretation": [
+    "OU stochastic moment targets are exact for the tested Euler discretization.",
+    "Five empirical standard errors bound the stochastic validation discrepancies.",
+    "The Gaussian-score RMSE bound is a broad sanity check, not a publication accuracy claim.",
+    "Reporting-density fusion is an output operation and is never supplied to the solver.",
+    "Nonlinear time-step comparisons are sensitivity measurements; two steps do not establish an order."
+  ],
+  "warmup_seconds": 0.3034543690000646,
+  "finished_at_utc": "2026-12-08T03:04:04.813103+00:00",
+  "passed": true,
+  "failed_checks": []
+}

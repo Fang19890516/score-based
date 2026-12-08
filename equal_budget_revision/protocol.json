@@ -1,0 +1,42 @@
+{
+  "version": "equal-budget-SIPF-2026-12-08",
+  "budgets": [
+    30000,
+    50000,
+    100000
+  ],
+  "is_fractions": [
+    0.2,
+    0.5,
+    0.8
+  ],
+  "repeats": 3,
+  "seed_base": 202612080,
+  "pf_dt": 0.01,
+  "sde_dt": 0.01,
+  "proposal": {
+    "kappa": 1.2,
+    "v_s": 0.25
+  },
+  "core_hash": "9058f49fdd73d06f2b55eb77e622e8e431f5e57b95f7c0fd0653d730b347bcac",
+  "analysis_hash": "006129fa8f393efad6b583876b1ec51a881360c4e06d24862b88efb56b575539",
+  "source_commit": "17aa4cb3924a63940a957a7d53e96409106a8996",
+  "terminal_only": true,
+  "methods": [
+    "conventional",
+    "peak_tail",
+    "sipf"
+  ],
+  "reference_count": 1000000,
+  "selection": {
+    "criterion": "exp(mean(log(E_p),log(E_logp)) over all 48 case means)",
+    "case_aggregation": "mean of three run-level errors",
+    "weights": "equal model, parameter case and metric weights",
+    "incomplete_policy": "ineligible; never silently drop failures",
+    "global_configuration": true
+  },
+  "auxiliary_coupling": "one independent max-size pool; prefixes reused and likelihoods renormalized within each prefix",
+  "interacting_pf_coupling": "separately integrate every distinct N; reuse only identical model/method/N/seed tasks",
+  "timing": "observed shared work only; no prorated auxiliary runtime or isolated-SIPF speed claim",
+  "solver_module": "solver_fast"
+}

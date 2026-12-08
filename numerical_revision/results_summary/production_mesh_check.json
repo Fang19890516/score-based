@@ -1,0 +1,366 @@
+{
+  "version": "2026-12-08-production-Bouc-Wen-score-mesh-check",
+  "completed_at_utc": "2026-12-08T03:23:35.264584+00:00",
+  "model": {
+    "id": "bouc_wen",
+    "dim": 3,
+    "params": {
+      "m": 1.0,
+      "c": 0.6,
+      "k": 1.0,
+      "alpha": 0.35,
+      "A": 1.0,
+      "beta": 0.5,
+      "gamma": 0.5,
+      "n": 2.0,
+      "Dv": 0.08
+    },
+    "T": 2.0,
+    "initial_mean": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "initial_std": [
+      0.18,
+      0.18,
+      0.18
+    ],
+    "Npf": 30000,
+    "Nis": 50000,
+    "score_grid": 65,
+    "evaluation_domain": [
+      [
+        -2.5,
+        2.5
+      ],
+      [
+        -3.0,
+        3.0
+      ],
+      [
+        -2.0,
+        2.0
+      ]
+    ],
+    "evaluation_grid": [
+      81,
+      101,
+      81
+    ],
+    "fusion_thresholds": [
+      0.05,
+      0.001
+    ],
+    "case": 0,
+    "name": "bouc_wen_case00",
+    "Ntotal": 80000
+  },
+  "repeat": 0,
+  "Npf": 30000,
+  "Nis": 50000,
+  "seed": 202642080,
+  "dt": 0.01,
+  "score_grids": [
+    65,
+    97
+  ],
+  "reporting_mesh_size": 193,
+  "reporting_bandwidth": "Each PF ensemble's own full-covariance Scott bandwidth at the same N",
+  "auxiliary_policy": "Identical cached first Nis independent proposal trajectories and log weights for both fusions",
+  "reference_policy": "Identical cached production reference density and resolved-tail mask",
+  "fusion_thresholds": [
+    0.05,
+    0.001
+  ],
+  "coarse_primary_solver_metadata": {
+    "model": "bouc_wen",
+    "N": 30000,
+    "method": "peak_tail",
+    "seed": 202642080,
+    "dt": 0.01,
+    "grid": 65,
+    "runtime_seconds": 48.838361518000056,
+    "ESS": 30000.0,
+    "weights_fixed": true,
+    "particle_clipping": false,
+    "boundary_reflection": false,
+    "numerical_failure_bound": 1000000.0,
+    "integrator": "RK4",
+    "score_refresh": "every RK4 stage",
+    "exact_score": false,
+    "score_reconstruction": "full-covariance whitened CIC Gaussian KDE; derivative-of-Gaussian; linear interpolation",
+    "settings": {
+      "conventional_bandwidth_scale": 1.0,
+      "narrow_bandwidth_scale": 0.85,
+      "wide_bandwidth_scale": 1.75,
+      "blend_core_relative_peak": 0.1,
+      "blend_tail_relative_peak": 0.001,
+      "relative_density_floor": 1e-10,
+      "kernel_truncate": 4.0
+    },
+    "field_evaluations": 800,
+    "minimum_kernel_sigma_in_cells": 1.077591349722466,
+    "minimum_mesh_mass": 0.9999999979260269,
+    "maximum_abs_active_score": 20.096586746430525
+  },
+  "fine_validation_solver_metadata": {
+    "model": "bouc_wen",
+    "N": 30000,
+    "method": "peak_tail",
+    "seed": 202642080,
+    "dt": 0.01,
+    "grid": 97,
+    "runtime_seconds": 273.05670512899997,
+    "ESS": 30000.0,
+    "weights_fixed": true,
+    "particle_clipping": false,
+    "boundary_reflection": false,
+    "numerical_failure_bound": 1000000.0,
+    "integrator": "RK4",
+    "score_refresh": "every RK4 stage",
+    "exact_score": false,
+    "score_reconstruction": "full-covariance whitened CIC Gaussian KDE; derivative-of-Gaussian; linear interpolation",
+    "settings": {
+      "conventional_bandwidth_scale": 1.0,
+      "narrow_bandwidth_scale": 0.85,
+      "wide_bandwidth_scale": 1.75,
+      "blend_core_relative_peak": 0.1,
+      "blend_tail_relative_peak": 0.001,
+      "relative_density_floor": 1e-10,
+      "kernel_truncate": 4.0
+    },
+    "field_evaluations": 800,
+    "minimum_kernel_sigma_in_cells": 1.6169402684247822,
+    "minimum_mesh_mass": 0.9999999978641406,
+    "maximum_abs_active_score": 20.698757562074174
+  },
+  "minimum_kernel_sigma_in_cells": {
+    "grid65": 1.077591349722466,
+    "grid97": 1.6169402684247822
+  },
+  "raw_terminal_moments": {
+    "grid65": {
+      "mean": [
+        -0.00023789298644125533,
+        -0.0009392284036441926,
+        -0.0009284729177022541
+      ],
+      "covariance": [
+        [
+          0.07785484819378957,
+          0.0061647527699996395,
+          0.058596651729585114
+        ],
+        [
+          0.006164752769999637,
+          0.08489999493456708,
+          0.014922928305294021
+        ],
+        [
+          0.058596651729585114,
+          0.014922928305294025,
+          0.09460263137927187
+        ]
+      ]
+    },
+    "grid97": {
+      "mean": [
+        -0.0002473041213370763,
+        -0.0009481053265690741,
+        -0.0009355632071357153
+      ],
+      "covariance": [
+        [
+          0.07770569556564083,
+          0.00615451904062561,
+          0.058476190006752665
+        ],
+        [
+          0.006154519040625611,
+          0.08478433329873654,
+          0.014901569024897322
+        ],
+        [
+          0.05847619000675266,
+          0.014901569024897322,
+          0.09453166993319946
+        ]
+      ]
+    }
+  },
+  "paired_terminal": {
+    "RMS_state_difference": 0.005123005405313199,
+    "RMS_coordinate_differences": [
+      0.0033694690398186566,
+      0.002756534107614266,
+      0.002700626313678182
+    ],
+    "mean_state_difference": [
+      -9.411134895817756e-06,
+      -8.876922924888128e-06,
+      -7.090289433469852e-06
+    ],
+    "covariance_of_state_difference": [
+      [
+        1.1353233040836426e-05,
+        7.921202606334154e-07,
+        8.816630563713508e-06
+      ],
+      [
+        7.921202606334154e-07,
+        7.598401486680141e-06,
+        6.356566910343904e-07
+      ],
+      [
+        8.81663056371351e-06,
+        6.356566910343903e-07,
+        7.293332213926784e-06
+      ]
+    ],
+    "relative_covariance_difference": 0.0015464156541958821
+  },
+  "metrics": {
+    "peak_tail_grid65": {
+      "E_p": 0.02656853138605386,
+      "E_tail": 0.3368114104108675,
+      "E_logp": 6.10930710451816,
+      "E_tail_logp": 0.9507739395609824,
+      "JS": 0.0014179153702567268,
+      "L1": 0.03748078625718433,
+      "mass": 0.9999971316133229,
+      "reference_mass": 0.9999869470118781,
+      "tail_cells": 6730,
+      "active_cells": 40180
+    },
+    "peak_tail_grid97": {
+      "E_p": 0.0265622467179613,
+      "E_tail": 0.35691064753121404,
+      "E_logp": 6.359662512159055,
+      "E_tail_logp": 1.0660746549247941,
+      "JS": 0.001534491017158155,
+      "L1": 0.03787577077737976,
+      "mass": 0.9999909093766096,
+      "reference_mass": 0.9999869470118781,
+      "tail_cells": 6730,
+      "active_cells": 40180
+    },
+    "sipf_grid65": {
+      "E_p": 0.02602589635497599,
+      "E_tail": 0.24467060291521986,
+      "E_logp": 1.6061136123599804,
+      "E_tail_logp": 0.39958167420730345,
+      "JS": 0.0007625625247462875,
+      "L1": 0.03465882929993142,
+      "mass": 0.9999999999999999,
+      "reference_mass": 0.9999869470118781,
+      "tail_cells": 6730,
+      "active_cells": 40180
+    },
+    "sipf_grid97": {
+      "E_p": 0.025979672214274267,
+      "E_tail": 0.24624164667646622,
+      "E_logp": 1.6061999740222022,
+      "E_tail_logp": 0.4005906807630979,
+      "JS": 0.0007644277705806225,
+      "L1": 0.034622871666888703,
+      "mass": 1.0000000000000002,
+      "reference_mass": 0.9999869470118781,
+      "tail_cells": 6730,
+      "active_cells": 40180
+    },
+    "mcs_unchanged": {
+      "E_p": 0.04925426519387425,
+      "E_tail": 0.39201330070761714,
+      "E_logp": 2.6916133677805907,
+      "E_tail_logp": 0.5358878486661276,
+      "JS": 0.0015394085438667515,
+      "L1": 0.059314072968922646,
+      "mass": 1.0000003545363112,
+      "reference_mass": 0.9999869470118781,
+      "tail_cells": 6730,
+      "active_cells": 40180
+    },
+    "is_only_unchanged": {
+      "E_p": 0.057323438574017734,
+      "E_tail": 0.3545208845037278,
+      "E_logp": 1.5959820131084252,
+      "E_tail_logp": 0.45110366430102566,
+      "JS": 0.0013184343894501183,
+      "L1": 0.06039359509213697,
+      "mass": 0.9999557380477985,
+      "reference_mass": 0.9999869470118781,
+      "tail_cells": 6730,
+      "active_cells": 40180
+    }
+  },
+  "fusion_diagnostics": {
+    "grid65": {
+      "alpha": 0.803893637129611,
+      "log_alpha": -0.21828831068189547,
+      "C": 1.0040870676972447,
+      "core_mass": 0.9999971316133229,
+      "tail_mass": 0.9999970439000611,
+      "fused_mass": 0.9999999999999999,
+      "overlap_cells": 12032,
+      "retained_overlap_cells": 9624,
+      "core_region_cells": 7272,
+      "tail_region_cells": 643357,
+      "overlap_rule": "chi*(1-chi); 10th--90th percentile log-ratio trim if >=20 cells",
+      "gamma_c": 0.05,
+      "gamma_t": 0.001
+    },
+    "grid97": {
+      "alpha": 0.7951805985666804,
+      "log_alpha": -0.2291860221181471,
+      "C": 1.0043781583415894,
+      "core_mass": 0.9999909093766096,
+      "tail_mass": 0.9999970439000611,
+      "fused_mass": 1.0000000000000002,
+      "overlap_cells": 11779,
+      "retained_overlap_cells": 9423,
+      "core_region_cells": 7290,
+      "tail_region_cells": 643592,
+      "overlap_rule": "chi*(1-chi); 10th--90th percentile log-ratio trim if >=20 cells",
+      "gamma_c": 0.05,
+      "gamma_t": 0.001
+    }
+  },
+  "density_sensitivity": {
+    "relative_L2_core_change": 0.0014075825118982485,
+    "relative_L2_SIPF_change": 0.0012763531021083535,
+    "reconstructed_coarse_vs_cached_core_relative_L2": 2.618111497865547e-08,
+    "reconstructed_coarse_vs_cached_SIPF_relative_L2": 2.547756330194279e-08
+  },
+  "input_sha256_before": {
+    "/workspace/scratch/4246493599ba/score_based_repository/numerical_revision/results/runs/bouc_wen_case00_r00.npz": "04561b61d705169c56d5f182df85a229c62373758c415ab2120e7987eb3a8151",
+    "/workspace/scratch/4246493599ba/score_based_repository/numerical_revision/results/representatives/representative_bouc_wen.npz": "2693cb50255a6cd9c476e47c6f3b421ce9ccbfa02b1d6fc67e61a28794e2224b"
+  },
+  "core_hash_before": "6d9f6ec39d97c728822e42cb4e0fd6f2d3556e026e68e68b3307a1ff51f910df",
+  "validation_trajectory_file": "/workspace/scratch/4246493599ba/score_based_repository/numerical_revision/results/production_mesh_check_fine.npz",
+  "validation_trajectory_sha256": "a35eb3c2634c909aaec59d94bfcb00e5d451d0bc8ef45c4191654a53a9956750",
+  "resumed_validation_trajectory": false,
+  "runtime_seconds_this_invocation": 276.06400741200014,
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "thread_limits": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "interpretation": [
+    "One paired representative case at the production particle count; no universal mesh-convergence claim.",
+    "Only the fine Peak-tail physical trajectory was resimulated; all stochastic auxiliary/reference/comparator inputs are fixed.",
+    "Coarse trajectory coordinates came from the primary float32 snapshot cache; new validation coordinates are retained in float64.",
+    "Ep and tail log-density RMSE are computed against the same cached primary reference and mask.",
+    "Reporting fusion remains an output-only operation and changes no propagated particle state."
+  ],
+  "input_sha256_after": {
+    "/workspace/scratch/4246493599ba/score_based_repository/numerical_revision/results/runs/bouc_wen_case00_r00.npz": "04561b61d705169c56d5f182df85a229c62373758c415ab2120e7987eb3a8151",
+    "/workspace/scratch/4246493599ba/score_based_repository/numerical_revision/results/representatives/representative_bouc_wen.npz": "2693cb50255a6cd9c476e47c6f3b421ce9ccbfa02b1d6fc67e61a28794e2224b"
+  },
+  "primary_inputs_and_core_unchanged": true
+}

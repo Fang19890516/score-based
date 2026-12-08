@@ -1,0 +1,17 @@
+{
+  "tasks": [
+    "rayleigh:10",
+    "rayleigh:11",
+    "ou1d:0",
+    "ou1d:1",
+    "ou1d:2",
+    "ou1d:3",
+    "ou1d:4",
+    "ou1d:5"
+  ],
+  "jobs": 2,
+  "core_hash": "6d9f6ec39d97c728822e42cb4e0fd6f2d3556e026e68e68b3307a1ff51f910df",
+  "started_utc": "2026-12-08T03:19:44Z",
+  "primary_worker_processes": 6,
+  "note": "Auxiliary case caches; identical numerical protocol; global aggregation remains with primary runner"
+}

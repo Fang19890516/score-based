@@ -1,0 +1,634 @@
+{
+  "description": "Unchanged full KDE at each RK4 stage; prefix-shared separable Gaussian passes",
+  "parameters": {
+    "particles": 100000,
+    "repeats": 3,
+    "duration": 0.1,
+    "output": "fair_budget/tmp/optimization_check.json"
+  },
+  "source_sha256": {
+    "solver": "e2fdcd4731a4376b7a66ec70db910499eed7d87a4cd3e89149778cf9688e147d",
+    "solver_fast": "549b77c04fab1305a69ea95b15a5e3e1df1d3389fdaa64bd24683e1f4a974f91"
+  },
+  "score_checks": [
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 1,
+      "weighted": false,
+      "active": 0,
+      "method": "conventional",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 1,
+      "weighted": false,
+      "active": 0,
+      "method": "peak_tail",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 1,
+      "weighted": true,
+      "active": 0,
+      "method": "conventional",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 1,
+      "weighted": true,
+      "active": 0,
+      "method": "peak_tail",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 2,
+      "weighted": false,
+      "active": 0,
+      "method": "conventional",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 2,
+      "weighted": false,
+      "active": 0,
+      "method": "peak_tail",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 2,
+      "weighted": false,
+      "active": 1,
+      "method": "conventional",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 2,
+      "weighted": false,
+      "active": 1,
+      "method": "peak_tail",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 2,
+      "weighted": true,
+      "active": 0,
+      "method": "conventional",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 2,
+      "weighted": true,
+      "active": 0,
+      "method": "peak_tail",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 2,
+      "weighted": true,
+      "active": 1,
+      "method": "conventional",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 2,
+      "weighted": true,
+      "active": 1,
+      "method": "peak_tail",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 3,
+      "weighted": false,
+      "active": 0,
+      "method": "conventional",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 3,
+      "weighted": false,
+      "active": 0,
+      "method": "peak_tail",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 3,
+      "weighted": false,
+      "active": 1,
+      "method": "conventional",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 3,
+      "weighted": false,
+      "active": 1,
+      "method": "peak_tail",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 3,
+      "weighted": false,
+      "active": 2,
+      "method": "conventional",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 3,
+      "weighted": false,
+      "active": 2,
+      "method": "peak_tail",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 3,
+      "weighted": true,
+      "active": 0,
+      "method": "conventional",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 3,
+      "weighted": true,
+      "active": 0,
+      "method": "peak_tail",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 3,
+      "weighted": true,
+      "active": 1,
+      "method": "conventional",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 3,
+      "weighted": true,
+      "active": 1,
+      "method": "peak_tail",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 3,
+      "weighted": true,
+      "active": 2,
+      "method": "conventional",
+      "diagnostics_equal": true
+    },
+    {
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "passes": true,
+      "dim": 3,
+      "weighted": true,
+      "active": 2,
+      "method": "peak_tail",
+      "diagnostics_equal": true
+    }
+  ],
+  "flow_checks": [
+    {
+      "model": "ou1d",
+      "method": "conventional",
+      "particles": 100000,
+      "steps": 10,
+      "dt": 0.01,
+      "grid": 401,
+      "timings": {
+        "original": [
+          0.05573749699988184,
+          0.06019513000001098,
+          0.059761911000350665
+        ],
+        "optimized": [
+          0.05619689700006347,
+          0.055409486000371544,
+          0.056953701999646
+        ]
+      },
+      "original_median_seconds": 0.059761911000350665,
+      "optimized_median_seconds": 0.05619689700006347,
+      "speedup": 1.0634379154472384,
+      "equality": [
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        },
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        },
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        }
+      ],
+      "passes": true
+    },
+    {
+      "model": "ou1d",
+      "method": "peak_tail",
+      "particles": 100000,
+      "steps": 10,
+      "dt": 0.01,
+      "grid": 401,
+      "timings": {
+        "original": [
+          0.06290704699995331,
+          0.06060200100000657,
+          0.0614136280000821
+        ],
+        "optimized": [
+          0.05953078499987896,
+          0.060066317999826424,
+          0.058964114999980666
+        ]
+      },
+      "original_median_seconds": 0.0614136280000821,
+      "optimized_median_seconds": 0.05953078499987896,
+      "speedup": 1.0316280559748534,
+      "equality": [
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        },
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        },
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        }
+      ],
+      "passes": true
+    },
+    {
+      "model": "ou2d",
+      "method": "conventional",
+      "particles": 100000,
+      "steps": 10,
+      "dt": 0.01,
+      "grid": 129,
+      "timings": {
+        "original": [
+          0.37490123299994593,
+          0.372547671999655,
+          0.3741046169998299
+        ],
+        "optimized": [
+          0.38060158899997987,
+          0.370043540000097,
+          0.36682703300039066
+        ]
+      },
+      "original_median_seconds": 0.3741046169998299,
+      "optimized_median_seconds": 0.370043540000097,
+      "speedup": 1.01097459234049,
+      "equality": [
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        },
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        },
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        }
+      ],
+      "passes": true
+    },
+    {
+      "model": "ou2d",
+      "method": "peak_tail",
+      "particles": 100000,
+      "steps": 10,
+      "dt": 0.01,
+      "grid": 129,
+      "timings": {
+        "original": [
+          0.4745917189998181,
+          0.4124374020002506,
+          0.41896568199990725
+        ],
+        "optimized": [
+          0.42182928600004743,
+          0.4159178309996605,
+          0.4103276979999464
+        ]
+      },
+      "original_median_seconds": 0.41896568199990725,
+      "optimized_median_seconds": 0.4159178309996605,
+      "speedup": 1.0073280123454222,
+      "equality": [
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        },
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        },
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        }
+      ],
+      "passes": true
+    },
+    {
+      "model": "rayleigh",
+      "method": "conventional",
+      "particles": 100000,
+      "steps": 10,
+      "dt": 0.01,
+      "grid": 129,
+      "timings": {
+        "original": [
+          0.3936617849999493,
+          0.40013353999984247,
+          0.4020270099999834
+        ],
+        "optimized": [
+          0.39399144900016836,
+          0.3948934029999691,
+          0.38719797200019457
+        ]
+      },
+      "original_median_seconds": 0.40013353999984247,
+      "optimized_median_seconds": 0.39399144900016836,
+      "speedup": 1.0155894017884421,
+      "equality": [
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        },
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        },
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        }
+      ],
+      "passes": true
+    },
+    {
+      "model": "rayleigh",
+      "method": "peak_tail",
+      "particles": 100000,
+      "steps": 10,
+      "dt": 0.01,
+      "grid": 129,
+      "timings": {
+        "original": [
+          0.4209250100002464,
+          0.4263469309998982,
+          0.42363569400004053
+        ],
+        "optimized": [
+          0.4158876350002174,
+          0.40994730700003856,
+          0.40401993200021025
+        ]
+      },
+      "original_median_seconds": 0.42363569400004053,
+      "optimized_median_seconds": 0.40994730700003856,
+      "speedup": 1.0333906010998646,
+      "equality": [
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        },
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        },
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        }
+      ],
+      "passes": true
+    },
+    {
+      "model": "bouc_wen",
+      "method": "conventional",
+      "particles": 100000,
+      "steps": 10,
+      "dt": 0.01,
+      "grid": 65,
+      "timings": {
+        "original": [
+          1.043360240000311,
+          1.0239794740000434,
+          1.010093796000092
+        ],
+        "optimized": [
+          0.9955474510002205,
+          0.9787088310004037,
+          0.9745604469999307
+        ]
+      },
+      "original_median_seconds": 1.0239794740000434,
+      "optimized_median_seconds": 0.9787088310004037,
+      "speedup": 1.046255476159713,
+      "equality": [
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        },
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        },
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        }
+      ],
+      "passes": true
+    },
+    {
+      "model": "bouc_wen",
+      "method": "peak_tail",
+      "particles": 100000,
+      "steps": 10,
+      "dt": 0.01,
+      "grid": 65,
+      "timings": {
+        "original": [
+          1.6921897679999347,
+          1.7047230319999471,
+          1.7434547160000875
+        ],
+        "optimized": [
+          1.4765353410002717,
+          1.4258088430001408,
+          1.459422024000105
+        ]
+      },
+      "original_median_seconds": 1.7047230319999471,
+      "optimized_median_seconds": 1.459422024000105,
+      "speedup": 1.1680809279056243,
+      "equality": [
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        },
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        },
+        {
+          "bitwise_equal": true,
+          "max_abs_error": 0.0,
+          "passes": true,
+          "weights_equal": true,
+          "metadata_equal_except_runtime": true
+        }
+      ],
+      "passes": true
+    }
+  ],
+  "passes": true
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.nbc
+*.nbi
+results*/
+figures_pilot/
+figures/
+*.log

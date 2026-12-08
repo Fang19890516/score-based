@@ -1,0 +1,186 @@
+{
+  "status": "complete",
+  "models": 4,
+  "parameter_cases_per_model": 12,
+  "repeats": 3,
+  "propagation": {
+    "required_tasks": 2160,
+    "stored_checkpoints": 2160,
+    "regular_task_status": {
+      "computed": 1764,
+      "cached": 396
+    },
+    "tail_worker_completed": 36,
+    "legacy_validated": 360,
+    "fresh_computations": 1800,
+    "failures": [],
+    "observed_regular_stage_wall_seconds": 3792.77,
+    "timing_scope": "Observed shared work with eight regular workers, one tail worker, and imported historical checkpoints; not a fresh isolated full-study runtime."
+  },
+  "reporting": {
+    "total": 144,
+    "completed": 144,
+    "failed": 0,
+    "elapsed_seconds": 91.59431545799998
+  },
+  "reporting_failures": [],
+  "selection": {
+    "production_selection_eligible": true,
+    "best_configuration": {
+      "budget": 100000,
+      "is_fraction": 0.5,
+      "Npf": 50000,
+      "Nis": 50000,
+      "score": 0.08622834696301761,
+      "geomean_E_p": 0.006482514929672735,
+      "geomean_E_logp": 1.146981981628836,
+      "cases": 48,
+      "rank": 1
+    },
+    "criterion": {
+      "criterion": "exp(mean(log(E_p),log(E_logp)) over all 48 case means)",
+      "case_aggregation": "mean of three run-level errors",
+      "weights": "equal model, parameter case and metric weights",
+      "incomplete_policy": "ineligible; never silently drop failures",
+      "global_configuration": true
+    },
+    "ranked_configurations": [
+      {
+        "budget": 100000,
+        "is_fraction": 0.5,
+        "Npf": 50000,
+        "Nis": 50000,
+        "score": 0.08622834696301761,
+        "geomean_E_p": 0.006482514929672735,
+        "geomean_E_logp": 1.146981981628836,
+        "cases": 48,
+        "rank": 1
+      },
+      {
+        "budget": 100000,
+        "is_fraction": 0.2,
+        "Npf": 80000,
+        "Nis": 20000,
+        "score": 0.08974376021325751,
+        "geomean_E_p": 0.005924563219064662,
+        "geomean_E_logp": 1.3594154031976338,
+        "cases": 48,
+        "rank": 2
+      },
+      {
+        "budget": 100000,
+        "is_fraction": 0.8,
+        "Npf": 20000,
+        "Nis": 80000,
+        "score": 0.09146238805025847,
+        "geomean_E_p": 0.0079376323809742,
+        "geomean_E_logp": 1.053887107181622,
+        "cases": 48,
+        "rank": 3
+      },
+      {
+        "budget": 50000,
+        "is_fraction": 0.5,
+        "Npf": 25000,
+        "Nis": 25000,
+        "score": 0.09962891296174976,
+        "geomean_E_p": 0.007636411421242157,
+        "geomean_E_logp": 1.299814762511228,
+        "cases": 48,
+        "rank": 4
+      },
+      {
+        "budget": 50000,
+        "is_fraction": 0.2,
+        "Npf": 40000,
+        "Nis": 10000,
+        "score": 0.10101820234351508,
+        "geomean_E_p": 0.006859916928236747,
+        "geomean_E_logp": 1.4875802887220022,
+        "cases": 48,
+        "rank": 5
+      },
+      {
+        "budget": 50000,
+        "is_fraction": 0.8,
+        "Npf": 10000,
+        "Nis": 40000,
+        "score": 0.10807676501008938,
+        "geomean_E_p": 0.009673436200026671,
+        "geomean_E_logp": 1.2074909983914384,
+        "cases": 48,
+        "rank": 6
+      },
+      {
+        "budget": 30000,
+        "is_fraction": 0.5,
+        "Npf": 15000,
+        "Nis": 15000,
+        "score": 0.11137267894350754,
+        "geomean_E_p": 0.008784938538448661,
+        "geomean_E_logp": 1.4119476830448061,
+        "cases": 48,
+        "rank": 7
+      },
+      {
+        "budget": 30000,
+        "is_fraction": 0.2,
+        "Npf": 24000,
+        "Nis": 6000,
+        "score": 0.11261870820123009,
+        "geomean_E_p": 0.00801581027655888,
+        "geomean_E_logp": 1.5822447138006,
+        "cases": 48,
+        "rank": 8
+      },
+      {
+        "budget": 30000,
+        "is_fraction": 0.8,
+        "Npf": 6000,
+        "Nis": 24000,
+        "score": 0.12203423274290238,
+        "geomean_E_p": 0.011288443866795814,
+        "geomean_E_logp": 1.3192565899143744,
+        "cases": 48,
+        "rank": 9
+      }
+    ]
+  },
+  "reference": {
+    "ou": "analytical transient Gaussian densities",
+    "nonlinear": "24 independent million-path MCS KDEs with reference_dt=0.0025"
+  },
+  "source_repository": "https://github.com/Fang19890516/score-based",
+  "source_branch": "codex/sipf-numerical-results-20261208",
+  "source_sha256": {
+    "models.py": "1bc783ca214349020a1218805a39843ecc2d0fedc18e39d5350a547e7664e9a3",
+    "solver.py": "e2fdcd4731a4376b7a66ec70db910499eed7d87a4cd3e89149778cf9688e147d",
+    "solver_fast.py": "549b77c04fab1305a69ea95b15a5e3e1df1d3389fdaa64bd24683e1f4a974f91",
+    "analysis_tools.py": "006129fa8f393efad6b583876b1ec51a881360c4e06d24862b88efb56b575539",
+    "study_config.json": "5b4c6da5b0cd28afe0d3de2d7fbd66702f5a412e38c428413428683c0f5f0080",
+    "run_study.py": "7462102c0e02e2a2fa6c075fda9af290ea8c5f66c5758281825a41324210394d",
+    "equal_budget_study.py": "12f9bec00465931fea1153fbe18020b47c9e90e4a9811b1bd5d40ff6758a2a69",
+    "equal_budget_analysis.py": "959318ed948185222505ff318abe70fced3eeea63505b61db28bc7b66737690f",
+    "prepare_reference_fields.py": "f7120993494e7aee0593bf8e6f007d73c1cc56315b83e56d732dc797e577e1cc",
+    "plot_equal_budget.py": "662d2a681a10aa4f9cd667578bf849c3c3640592873d256c0cea77ef98f8092a",
+    "optimization_check.py": "4ed480c84a7fd9dea2734350ccb6d443d5a3e4a7e85b5f3b0aef612d17c8a84f",
+    "import_legacy_particles.py": "5b935b3125fa2c274d6b2a77d364c828fb9f0b742920492b0b067936c6deba81",
+    "README_equal_budget.md": "89240b50ede17305af2d4bdeb4e9b7e1592748345954852cec94275c6b100ae5",
+    "report_equal_budget.py": "6094ded6676d577103ab81c03faa3d601b02855fc7c56d002f409f591f3e1f3e",
+    "package_equal_budget.py": "42244313700aae6e23db053175f4cccb4e2a9504976a18df8192d5ae3f192fff",
+    "watch_equal_budget_analysis.py": "1eea4583bf3bbd4254dae865d1ce85bea9d0cb21f91e6b94832e47b56e2bc143",
+    "backfill_equal_budget.py": "cef719e75a474e0d24500f68da6d7e78ec8dffca6bf03d78c300eff7f4f89386",
+    "finish_equal_budget_analysis.py": "4dbc4fa5d73a28df704a9d212684585275d2c193599353a30ea84cced04072d6"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "numba": "0.68.1",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8"
+  },
+  "metrics_sha256": "43680f738d8a4bf83eeaebe71e7edf54bee905d86e3775311d9bb2cdb74b3982",
+  "case_means_sha256": "37acfc11be72dadbcd792aaf80a1f9c2310f3c43e02431f59c2cb5621f72f73b",
+  "sample_budget_scope": "Samples used by each estimator; independently fitted IS prefixes, with 80000-path shared generation pool reported separately. No equal-runtime claim."
+}

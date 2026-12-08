@@ -1,0 +1,325 @@
+{
+  "version": "2026-12-08-two-branch-SIPF-sensitivity",
+  "started_at_utc": "2026-12-08T03:06:54.746934+00:00",
+  "settings": {
+    "reference": true,
+    "mesh": false,
+    "models": [
+      "rayleigh",
+      "bouc_wen"
+    ],
+    "n": 100000,
+    "dt": 0.0025,
+    "seed": 2026120899,
+    "primary_results": null,
+    "blocks": 8,
+    "density_mesh": 193,
+    "mesh_n": 3000,
+    "mesh_grids": [
+      65,
+      97
+    ],
+    "mesh_method": "peak_tail",
+    "output": "results/reference_checks.json"
+  },
+  "solver_source_sha256": "ecb8266e8cadc69eaf48ad4b0864cdf0024f13d740261cc445f4a1134fa0cec5",
+  "models_source_sha256": "279cbeb03e035b70bd4bec7c3bf5904905291cb26ea4c415ed89aae1349ee645",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "reference_step_checks": [
+    {
+      "model": "rayleigh",
+      "case": 0,
+      "N": 100000,
+      "T": 3.0,
+      "coarse_dt": 0.0025,
+      "fine_dt": 0.00125,
+      "initial_seed": 2026120899,
+      "wiener_seed": 427590122,
+      "coupling": "Each coarse increment is the exact sum of its two fine increments; identical initial states.",
+      "integrator": "Euler--Maruyama, simultaneous old-state physical drift",
+      "paired_terminal": {
+        "coarse_mean": [
+          0.0009199062155745791,
+          -0.0014605727354093255
+        ],
+        "fine_mean": [
+          0.0009193693046893518,
+          -0.0014557743494606216
+        ],
+        "paired_mean_difference": [
+          5.369108852233327e-07,
+          -4.798385948704369e-06
+        ],
+        "paired_mean_difference_standard_error": [
+          2.2108811417436407e-06,
+          3.002768220552489e-06
+        ],
+        "coarse_covariance": [
+          [
+            0.4039269415482137,
+            -0.013736371961460764
+          ],
+          [
+            -0.013736371961460764,
+            0.4469300095022474
+          ]
+        ],
+        "fine_covariance": [
+          [
+            0.40373852213223466,
+            -0.013417137385122048
+          ],
+          [
+            -0.013417137385122048,
+            0.4464385768371398
+          ]
+        ],
+        "covariance_difference": [
+          [
+            0.00018841941597902423,
+            -0.00031923457633871617
+          ],
+          [
+            -0.00031923457633871617,
+            0.0004914326651076495
+          ]
+        ],
+        "relative_covariance_difference": 0.0011514321157031398,
+        "rms_state_difference": 0.0011791821950387332,
+        "rms_coordinate_differences": [
+          0.0006991387148267811,
+          0.0009495660622235358
+        ],
+        "relative_rms_state_difference": 0.0012788672170491833,
+        "coarse_maximum_abs_state": [
+          2.4001980663010216,
+          1.9440374771282167
+        ],
+        "fine_maximum_abs_state": [
+          2.4000959062449563,
+          1.9406528614979481
+        ]
+      },
+      "density": {
+        "evaluation_grid": [
+          161,
+          161
+        ],
+        "evaluation_domain": [
+          [
+            -4.0,
+            4.0
+          ],
+          [
+            -4.0,
+            4.0
+          ]
+        ],
+        "reporting_mesh_size_requested": 193,
+        "common_bandwidth_h": 0.14677992676220705,
+        "common_covariance": [
+          [
+            0.40373852638312163,
+            -0.013417137385122062
+          ],
+          [
+            -0.01341713738512206,
+            0.4464385810880195
+          ]
+        ],
+        "coarse_captured_mass": 1.00000252895871,
+        "fine_captured_mass": 1.0000026042082466,
+        "relative_L2_coarse_fine_density_difference": 0.0007008616856486026,
+        "L1_coarse_fine_density_difference": 0.000792866408752464,
+        "maximum_absolute_density_difference": 0.00029892458199098915,
+        "normalization_applied": false,
+        "sampling_reference": {
+          "N": 100000,
+          "blocks": 8,
+          "block_N": 12500,
+          "discarded_remainder": 0,
+          "source": "paired fine-step ensemble",
+          "captured_mass": 1.0000026042082466,
+          "relative_L2_pointwise_standard_error_indicator": 0.021734458586407553,
+          "density_step_difference_over_pointwise_SE_norm": 0.0322465674892363,
+          "interpretation": "Integrated pointwise sampling-SE indicator conditional on common H and mesh; excludes bandwidth bias."
+        }
+      },
+      "primary_reference_cache": null,
+      "runtime_seconds": 24.868941528000505,
+      "pass_threshold": null,
+      "interpretation": "Measured representative time-step sensitivity; no convergence order or exact-reference claim."
+    },
+    {
+      "model": "bouc_wen",
+      "case": 0,
+      "N": 100000,
+      "T": 2.0,
+      "coarse_dt": 0.0025,
+      "fine_dt": 0.00125,
+      "initial_seed": 2026120900,
+      "wiener_seed": 427590125,
+      "coupling": "Each coarse increment is the exact sum of its two fine increments; identical initial states.",
+      "integrator": "Euler--Maruyama, simultaneous old-state physical drift",
+      "paired_terminal": {
+        "coarse_mean": [
+          0.0008667080253389249,
+          0.0011777822291610055,
+          0.000767469062065487
+        ],
+        "fine_mean": [
+          0.0008680024345217635,
+          0.0011769308358910858,
+          0.0007687101860959202
+        ],
+        "paired_mean_difference": [
+          -1.2944091828448613e-06,
+          8.513932699034981e-07,
+          -1.241124030434595e-06
+        ],
+        "paired_mean_difference_standard_error": [
+          1.152297417831281e-06,
+          1.339615327688033e-06,
+          1.0533713835109216e-06
+        ],
+        "coarse_covariance": [
+          [
+            0.08412532666369867,
+            0.007035345219314128,
+            0.06372048279349724
+          ],
+          [
+            0.007035345219314128,
+            0.09131123925236805,
+            0.01585409863097892
+          ],
+          [
+            0.06372048279349724,
+            0.01585409863097892,
+            0.09819136608432297
+          ]
+        ],
+        "fine_covariance": [
+          [
+            0.08399558703006567,
+            0.007072999095600653,
+            0.0635950692993803
+          ],
+          [
+            0.007072999095600653,
+            0.09113341344111564,
+            0.015879230377829182
+          ],
+          [
+            0.0635950692993803,
+            0.015879230377829182,
+            0.09807227448439439
+          ]
+        ],
+        "covariance_difference": [
+          [
+            0.000129739633632997,
+            -3.765387628652545e-05,
+            0.0001254134941169327
+          ],
+          [
+            -3.765387628652545e-05,
+            0.00017782581125240504,
+            -2.5131746850263342e-05
+          ],
+          [
+            0.0001254134941169327,
+            -2.5131746850263342e-05,
+            0.00011909159992858076
+          ]
+        ],
+        "relative_covariance_difference": 0.001707684790377401,
+        "rms_state_difference": 0.0006505341593616449,
+        "rms_coordinate_differences": [
+          0.0003643889153361503,
+          0.00042362229983671374,
+          0.00033310592603188143
+        ],
+        "relative_rms_state_difference": 0.0012445907698174158,
+        "coarse_maximum_abs_state": [
+          1.301493459553008,
+          1.211068099372389,
+          0.9374368998117469
+        ],
+        "fine_maximum_abs_state": [
+          1.3008962106010207,
+          1.2102105876449185,
+          0.9371460535508781
+        ]
+      },
+      "density": {
+        "evaluation_grid": [
+          81,
+          101,
+          81
+        ],
+        "evaluation_domain": [
+          [
+            -2.5,
+            2.5
+          ],
+          [
+            -3.0,
+            3.0
+          ],
+          [
+            -2.0,
+            2.0
+          ]
+        ],
+        "reporting_mesh_size_requested": 193,
+        "common_bandwidth_h": 0.19306977288832514,
+        "common_covariance": [
+          [
+            0.08399558794073697,
+            0.007072999095600669,
+            0.06359506929937982
+          ],
+          [
+            0.00707299909560067,
+            0.09113341435178572,
+            0.015879230377829262
+          ],
+          [
+            0.0635950692993798,
+            0.015879230377829266,
+            0.09807227539506451
+          ]
+        ],
+        "coarse_captured_mass": 0.9999931104592539,
+        "fine_captured_mass": 0.9999930314020713,
+        "relative_L2_coarse_fine_density_difference": 0.0013831084440972731,
+        "L1_coarse_fine_density_difference": 0.0014634077705786106,
+        "maximum_absolute_density_difference": 0.005182324480752953,
+        "normalization_applied": false,
+        "sampling_reference": {
+          "N": 100000,
+          "blocks": 8,
+          "block_N": 12500,
+          "discarded_remainder": 0,
+          "source": "paired fine-step ensemble",
+          "captured_mass": 0.9999930314020713,
+          "relative_L2_pointwise_standard_error_indicator": 0.03713115083973003,
+          "density_step_difference_over_pointwise_SE_norm": 0.037249274876160275,
+          "interpretation": "Integrated pointwise sampling-SE indicator conditional on common H and mesh; excludes bandwidth bias."
+        }
+      },
+      "primary_reference_cache": null,
+      "runtime_seconds": 29.34296823800014,
+      "pass_threshold": null,
+      "interpretation": "Measured representative time-step sensitivity; no convergence order or exact-reference claim."
+    }
+  ],
+  "mesh_check": null,
+  "interpretation": "Sensitivity measurements with explicit statistical and KDE limitations; no manufactured pass threshold.",
+  "finished_at_utc": "2026-12-08T03:07:48.963252+00:00"
+}

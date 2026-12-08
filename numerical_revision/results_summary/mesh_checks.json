@@ -1,0 +1,253 @@
+{
+  "version": "2026-12-08-two-branch-SIPF-sensitivity",
+  "started_at_utc": "2026-12-08T03:09:02.879336+00:00",
+  "settings": {
+    "reference": false,
+    "mesh": true,
+    "models": [
+      "rayleigh",
+      "bouc_wen"
+    ],
+    "n": 100000,
+    "dt": 0.0025,
+    "seed": 2026120899,
+    "primary_results": null,
+    "blocks": 8,
+    "density_mesh": 193,
+    "mesh_n": 3000,
+    "mesh_grids": [
+      65,
+      97
+    ],
+    "mesh_method": "peak_tail",
+    "output": "results/mesh_checks.json"
+  },
+  "solver_source_sha256": "ecb8266e8cadc69eaf48ad4b0864cdf0024f13d740261cc445f4a1134fa0cec5",
+  "models_source_sha256": "279cbeb03e035b70bd4bec7c3bf5904905291cb26ea4c415ed89aae1349ee645",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "reference_step_checks": [],
+  "mesh_check": {
+    "model": "bouc_wen",
+    "case": 0,
+    "N": 3000,
+    "T": 2.0,
+    "dt": 0.01,
+    "score_grids": [
+      65,
+      97
+    ],
+    "seed": 2026120999,
+    "method": "peak_tail",
+    "initial_coupling": "The same N initial vectors, independently propagated at each score mesh.",
+    "paired_terminal": {
+      "coarse_mean": [
+        -0.0002093398239776715,
+        0.0017835579755851425,
+        -0.001196495190294634
+      ],
+      "fine_mean": [
+        -0.0002280777119394725,
+        0.0017388776493692476,
+        -0.0012094438901494521
+      ],
+      "paired_mean_difference": [
+        1.8737887961797682e-05,
+        4.4680326215903546e-05,
+        1.2948699854817604e-05
+      ],
+      "paired_mean_difference_standard_error": [
+        7.7476061157872e-05,
+        6.166314454231045e-05,
+        6.736927561593928e-05
+      ],
+      "coarse_covariance": [
+        [
+          0.07077053975484085,
+          0.004965821564612265,
+          0.05268043501796752
+        ],
+        [
+          0.004965821564612265,
+          0.07824321061056282,
+          0.013494727081712081
+        ],
+        [
+          0.05268043501796752,
+          0.013494727081712081,
+          0.09003137251373854
+        ]
+      ],
+      "fine_covariance": [
+        [
+          0.07033251524592496,
+          0.0049173963050812555,
+          0.05230927480605725
+        ],
+        [
+          0.0049173963050812555,
+          0.07785569911664274,
+          0.013427392424348322
+        ],
+        [
+          0.05230927480605725,
+          0.013427392424348322,
+          0.08977155544137014
+        ]
+      ],
+      "covariance_difference": [
+        [
+          0.00043802450891589073,
+          4.842525953100991e-05,
+          0.00037116021191026943
+        ],
+        [
+          4.842525953100991e-05,
+          0.00038751149392007855,
+          6.73346573637594e-05
+        ],
+        [
+          0.00037116021191026943,
+          6.73346573637594e-05,
+          0.00025981707236839846
+        ]
+      ],
+      "relative_covariance_difference": 0.005292461234890081,
+      "rms_state_difference": 0.0065588626940408885,
+      "rms_coordinate_differences": [
+        0.004242872697360558,
+        0.003377162147823748,
+        0.003689374871245817
+      ],
+      "relative_rms_state_difference": 0.013445365968351877,
+      "coarse_maximum_abs_state": [
+        0.7770185641767773,
+        0.80405654041035,
+        0.7675849435163028
+      ],
+      "fine_maximum_abs_state": [
+        0.7674963827223983,
+        0.796374838481975,
+        0.7624152198215276
+      ]
+    },
+    "density": {
+      "evaluation_grid": [
+        81,
+        101,
+        81
+      ],
+      "evaluation_domain": [
+        [
+          -2.5,
+          2.5
+        ],
+        [
+          -3.0,
+          3.0
+        ],
+        [
+          -2.0,
+          2.0
+        ]
+      ],
+      "reporting_mesh_size_requested": 193,
+      "common_bandwidth_h": 0.31861659507243056,
+      "common_covariance": [
+        [
+          0.07033251603912423,
+          0.004917396305081263,
+          0.05230927480605736
+        ],
+        [
+          0.004917396305081265,
+          0.07785569990984215,
+          0.013427392424348364
+        ],
+        [
+          0.052309274806057356,
+          0.013427392424348362,
+          0.08977155623456932
+        ]
+      ],
+      "coarse_captured_mass": 0.9999961226236147,
+      "fine_captured_mass": 0.9999962633099564,
+      "relative_L2_coarse_fine_density_difference": 0.0029857621330196347,
+      "L1_coarse_fine_density_difference": 0.004371143816299662,
+      "maximum_absolute_density_difference": 0.015359395189843882,
+      "normalization_applied": false
+    },
+    "solver_metadata": [
+      {
+        "model": "bouc_wen",
+        "N": 3000,
+        "method": "peak_tail",
+        "seed": 2026120999,
+        "dt": 0.01,
+        "grid": 65,
+        "runtime_seconds": 65.20672723999996,
+        "ESS": 3000.0,
+        "weights_fixed": true,
+        "particle_clipping": false,
+        "boundary_reflection": false,
+        "numerical_failure_bound": 1000000.0,
+        "integrator": "RK4",
+        "score_refresh": "every RK4 stage",
+        "exact_score": false,
+        "score_reconstruction": "full-covariance whitened CIC Gaussian KDE; derivative-of-Gaussian; linear interpolation",
+        "settings": {
+          "conventional_bandwidth_scale": 1.0,
+          "narrow_bandwidth_scale": 0.85,
+          "wide_bandwidth_scale": 1.75,
+          "blend_core_relative_peak": 0.1,
+          "blend_tail_relative_peak": 0.001,
+          "relative_density_floor": 1e-10,
+          "kernel_truncate": 4.0
+        },
+        "field_evaluations": 800,
+        "minimum_kernel_sigma_in_cells": 1.4810819695889814,
+        "minimum_mesh_mass": 0.9999999793917571,
+        "maximum_abs_active_score": 15.582719002534073
+      },
+      {
+        "model": "bouc_wen",
+        "N": 3000,
+        "method": "peak_tail",
+        "seed": 2026120999,
+        "dt": 0.01,
+        "grid": 97,
+        "runtime_seconds": 291.22932162899997,
+        "ESS": 3000.0,
+        "weights_fixed": true,
+        "particle_clipping": false,
+        "boundary_reflection": false,
+        "numerical_failure_bound": 1000000.0,
+        "integrator": "RK4",
+        "score_refresh": "every RK4 stage",
+        "exact_score": false,
+        "score_reconstruction": "full-covariance whitened CIC Gaussian KDE; derivative-of-Gaussian; linear interpolation",
+        "settings": {
+          "conventional_bandwidth_scale": 1.0,
+          "narrow_bandwidth_scale": 0.85,
+          "wide_bandwidth_scale": 1.75,
+          "blend_core_relative_peak": 0.1,
+          "blend_tail_relative_peak": 0.001,
+          "relative_density_floor": 1e-10,
+          "kernel_truncate": 4.0
+        },
+        "field_evaluations": 800,
+        "minimum_kernel_sigma_in_cells": 2.221622954383472,
+        "minimum_mesh_mass": 0.9999999858052349,
+        "maximum_abs_active_score": 15.721307759448315
+      }
+    ],
+    "runtime_seconds": 358.8587233770004,
+    "pass_threshold": null,
+    "interpretation": "Mesh sensitivity at the stated smaller N; not a bound for all production cases or counts."
+  },
+  "interpretation": "Sensitivity measurements with explicit statistical and KDE limitations; no manufactured pass threshold.",
+  "finished_at_utc": "2026-12-08T03:15:01.742788+00:00"
+}

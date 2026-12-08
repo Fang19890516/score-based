@@ -1,0 +1,889 @@
+{
+  "protocol": {
+    "version": "2026-12-08-two-branch-SIPF",
+    "architecture": "Peak-tail PF plus independent controlled SDE, with Girsanov weighting and reporting-time calibrated density fusion",
+    "baseline_source": "Section 2 supplied in this conversation; repository notebook and earlier fixed-weight archive are not treated as this implementation",
+    "models": [
+      "ou1d",
+      "ou2d",
+      "rayleigh",
+      "bouc_wen"
+    ],
+    "cases_per_model": 12,
+    "repeats": 3,
+    "seed_base": 202612080,
+    "pf_dt": 0.01,
+    "sde_dt": 0.01,
+    "reference_dt": 0.0025,
+    "reference_count": 1000000,
+    "reference_blocks": 8,
+    "reference_max_relative_standard_error": 0.25,
+    "tail_relative_density_interval": [
+      0.0001,
+      0.01
+    ],
+    "active_relative_density_min": 1e-06,
+    "pf_integrator": "RK4, reconstructing score at each stage",
+    "sde_integrator": "Euler-Maruyama using simultaneous old-state drift",
+    "score_bandwidth_multipliers": {
+      "conventional": 1.0,
+      "narrow": 0.85,
+      "wide": 1.75
+    },
+    "score_blend_relative_density_interval": [
+      0.001,
+      0.1
+    ],
+    "proposal": {
+      "kappa": 1.2,
+      "v_s": 0.25
+    },
+    "overlap_weights": "chi*(1-chi), with 10th-90th percentile trimming of log-ratios when at least 20 cells are available",
+    "notes": [
+      "PF masses remain uniform and fixed; auxiliary likelihood weights evolve.",
+      "PF initial samples are shared between conventional and peak-tail methods.",
+      "SIPF uses the first Nis trajectories of the independent Ntotal controlled-SDE ensemble; slicing independent SDE samples is valid.",
+      "IS-only uses the complete controlled ensemble at the same total count as SIPF and MCS.",
+      "Nonlinear references use independent random streams and finer steps.",
+      "All parameter arrays, thresholds and primary settings are fixed before production runs.",
+      "A fourth-order ODE integrator is not a claim of fourth-order total density accuracy.",
+      "Output fusion is not fed back into PF propagation."
+    ]
+  },
+  "models": {
+    "ou1d": {
+      "medians": {
+        "conventional": {
+          "E_p": 0.0004778819182546159,
+          "E_tail": 0.02560734380211403,
+          "E_logp": 5.709621180359047,
+          "E_tail_logp": 1.188622970958466,
+          "JS": 1.4328098155184588e-05,
+          "mass": 1.0000000000669982,
+          "L1": 0.0005766470882707295
+        },
+        "is_only": {
+          "E_p": 0.014925637106594883,
+          "E_tail": 0.08864592608184052,
+          "E_logp": 1.067512705588161,
+          "E_tail_logp": 0.1906276132451835,
+          "JS": 4.778057263387789e-05,
+          "mass": 0.9999999997942988,
+          "L1": 0.014299647872568062
+        },
+        "mcs": {
+          "E_p": 0.013204283210649329,
+          "E_tail": 0.1450360134826204,
+          "E_logp": 4.239894734808176,
+          "E_tail_logp": 0.5676374528822742,
+          "JS": 6.02616505605892e-05,
+          "mass": 0.9999999970314045,
+          "L1": 0.012589693252797459
+        },
+        "peak_tail": {
+          "E_p": 0.0025239919633825094,
+          "E_tail": 0.03535571454552684,
+          "E_logp": 5.5240196453828645,
+          "E_tail_logp": 0.9247010994375873,
+          "JS": 1.3940139798862325e-05,
+          "mass": 0.9999999999443729,
+          "L1": 0.002880643371266964
+        },
+        "sipf": {
+          "E_p": 0.0025487856578219345,
+          "E_tail": 0.04531202133078289,
+          "E_logp": 1.0462326295035917,
+          "E_tail_logp": 0.181145641837608,
+          "JS": 5.158534127877842e-06,
+          "mass": 1.0,
+          "L1": 0.002885811227024262
+        }
+      },
+      "paired": {
+        "E_p": {
+          "conventional": {
+            "median_reduction_percent": -432.91262945463416,
+            "improved_cases": 0,
+            "case_count": 12,
+            "min_reduction_percent": -435.7211825542548,
+            "max_reduction_percent": -405.16619346346766
+          },
+          "peak_tail": {
+            "median_reduction_percent": -0.8481050357738384,
+            "improved_cases": 1,
+            "case_count": 12,
+            "min_reduction_percent": -1.5198790435247522,
+            "max_reduction_percent": 0.1447411440916091
+          },
+          "mcs": {
+            "median_reduction_percent": 80.68839610674699,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 76.55602823754407,
+            "max_reduction_percent": 84.3292448354382
+          },
+          "is_only": {
+            "median_reduction_percent": 82.87206138815776,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 79.70225271531231,
+            "max_reduction_percent": 84.19908108417673
+          }
+        },
+        "E_tail": {
+          "conventional": {
+            "median_reduction_percent": -82.91438662324515,
+            "improved_cases": 0,
+            "case_count": 12,
+            "min_reduction_percent": -239.6444779415221,
+            "max_reduction_percent": -38.80053874148817
+          },
+          "peak_tail": {
+            "median_reduction_percent": -33.321658006802615,
+            "improved_cases": 0,
+            "case_count": 12,
+            "min_reduction_percent": -145.37831694609613,
+            "max_reduction_percent": -1.0829975906731404
+          },
+          "mcs": {
+            "median_reduction_percent": 69.9894168551084,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 26.31364751526828,
+            "max_reduction_percent": 79.49086480304572
+          },
+          "is_only": {
+            "median_reduction_percent": 48.831253332989895,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 35.32387497638298,
+            "max_reduction_percent": 70.9600328363779
+          }
+        },
+        "E_logp": {
+          "conventional": {
+            "median_reduction_percent": 81.71531605307021,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 57.47893785798682,
+            "max_reduction_percent": 95.21500606409828
+          },
+          "peak_tail": {
+            "median_reduction_percent": 81.12817693339017,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 56.027524874358114,
+            "max_reduction_percent": 95.04020132604317
+          },
+          "mcs": {
+            "median_reduction_percent": 70.9937187981854,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 43.4074760077905,
+            "max_reduction_percent": 92.33462570209113
+          },
+          "is_only": {
+            "median_reduction_percent": -0.7034311925795012,
+            "improved_cases": 6,
+            "case_count": 12,
+            "min_reduction_percent": -132.40271175226871,
+            "max_reduction_percent": 24.896404285670194
+          }
+        },
+        "E_tail_logp": {
+          "conventional": {
+            "median_reduction_percent": 84.71559594473534,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 73.90123718069856,
+            "max_reduction_percent": 90.81771169798837
+          },
+          "peak_tail": {
+            "median_reduction_percent": 80.37892321729677,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 66.48105842064227,
+            "max_reduction_percent": 88.291762669205
+          },
+          "mcs": {
+            "median_reduction_percent": 73.82750544874261,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 20.754702600422814,
+            "max_reduction_percent": 86.85939556682227
+          },
+          "is_only": {
+            "median_reduction_percent": -3.1810646970797385,
+            "improved_cases": 4,
+            "case_count": 12,
+            "min_reduction_percent": -20.841175095455643,
+            "max_reduction_percent": 28.743532049699528
+          }
+        },
+        "JS": {
+          "conventional": {
+            "median_reduction_percent": 63.943826383184756,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 39.28302624917449,
+            "max_reduction_percent": 78.0405614693813
+          },
+          "peak_tail": {
+            "median_reduction_percent": 63.003165368374766,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 37.486673586428985,
+            "max_reduction_percent": 77.42663263390706
+          },
+          "mcs": {
+            "median_reduction_percent": 91.04469364403874,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 87.64779840809742,
+            "max_reduction_percent": 94.44323083176202
+          },
+          "is_only": {
+            "median_reduction_percent": 89.95754180959918,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 85.7441433538922,
+            "max_reduction_percent": 91.77895656604403
+          }
+        }
+      },
+      "median_ESS_ratio": 0.6695183401906208,
+      "min_ESS_ratio": 0.5461285356496935,
+      "max_likelihood_mean_z": 2.1851919136705833,
+      "alpha_range": [
+        0.864809408766376,
+        0.972816608740455
+      ]
+    },
+    "ou2d": {
+      "medians": {
+        "conventional": {
+          "E_p": 0.0014047538558619609,
+          "E_tail": 0.055007888924120105,
+          "E_logp": 8.154196606424552,
+          "E_tail_logp": 2.2170959693017878,
+          "JS": 0.0001362315378554881,
+          "mass": 1.0000002339057836,
+          "L1": 0.0017969517541747012
+        },
+        "is_only": {
+          "E_p": 0.0412287460204148,
+          "E_tail": 0.23715655060724514,
+          "E_logp": 1.1357685037209504,
+          "E_tail_logp": 0.3497588519059103,
+          "JS": 0.00040991555743178016,
+          "mass": 1.0000052319058965,
+          "L1": 0.04085794841450957
+        },
+        "mcs": {
+          "E_p": 0.03728324270224787,
+          "E_tail": 0.32193695821402096,
+          "E_logp": 5.209530423011653,
+          "E_tail_logp": 0.93199107825365,
+          "JS": 0.0005281167839890418,
+          "mass": 0.9999995794107128,
+          "L1": 0.03908149476241541
+        },
+        "peak_tail": {
+          "E_p": 0.004639611191622367,
+          "E_tail": 0.057434872180894346,
+          "E_logp": 7.536844526692534,
+          "E_tail_logp": 1.5378211667367219,
+          "JS": 0.00010752332250487932,
+          "mass": 0.9999997867416588,
+          "L1": 0.0057250392958922034
+        },
+        "sipf": {
+          "E_p": 0.00540983477309097,
+          "E_tail": 0.11528929568475756,
+          "E_logp": 1.3534227822563227,
+          "E_tail_logp": 0.2942465382119986,
+          "JS": 5.2216735444497026e-05,
+          "mass": 1.0,
+          "L1": 0.0064248631525503095
+        }
+      },
+      "paired": {
+        "E_p": {
+          "conventional": {
+            "median_reduction_percent": -285.8929300748532,
+            "improved_cases": 0,
+            "case_count": 12,
+            "min_reduction_percent": -389.9222907792927,
+            "max_reduction_percent": -265.5083389287171
+          },
+          "peak_tail": {
+            "median_reduction_percent": -16.39199704408587,
+            "improved_cases": 0,
+            "case_count": 12,
+            "min_reduction_percent": -19.753374657366642,
+            "max_reduction_percent": -14.679429566977586
+          },
+          "mcs": {
+            "median_reduction_percent": 85.47520909807432,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 83.57445715944202,
+            "max_reduction_percent": 86.82898563596217
+          },
+          "is_only": {
+            "median_reduction_percent": 86.37550618351213,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 84.46885625264088,
+            "max_reduction_percent": 88.706806382529
+          }
+        },
+        "E_tail": {
+          "conventional": {
+            "median_reduction_percent": -108.18875934127786,
+            "improved_cases": 0,
+            "case_count": 12,
+            "min_reduction_percent": -147.7832041560283,
+            "max_reduction_percent": -82.32892235305052
+          },
+          "peak_tail": {
+            "median_reduction_percent": -99.36292721794669,
+            "improved_cases": 0,
+            "case_count": 12,
+            "min_reduction_percent": -136.63373664004445,
+            "max_reduction_percent": -73.86822244159275
+          },
+          "mcs": {
+            "median_reduction_percent": 62.581400720250834,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 52.6580681483356,
+            "max_reduction_percent": 70.81647580820739
+          },
+          "is_only": {
+            "median_reduction_percent": 51.546911995137805,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 39.597528909484915,
+            "max_reduction_percent": 63.76381771926349
+          }
+        },
+        "E_logp": {
+          "conventional": {
+            "median_reduction_percent": 83.39731785134504,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 71.87852225373322,
+            "max_reduction_percent": 90.6928259917455
+          },
+          "peak_tail": {
+            "median_reduction_percent": 82.06774030393132,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 69.72479627233929,
+            "max_reduction_percent": 89.97399290862413
+          },
+          "mcs": {
+            "median_reduction_percent": 73.90542810856141,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 56.54945364069397,
+            "max_reduction_percent": 84.36611312336454
+          },
+          "is_only": {
+            "median_reduction_percent": -11.593040126018417,
+            "improved_cases": 0,
+            "case_count": 12,
+            "min_reduction_percent": -33.21674049639982,
+            "max_reduction_percent": -1.168938033042699
+          }
+        },
+        "E_tail_logp": {
+          "conventional": {
+            "median_reduction_percent": 86.71168972190749,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 83.55136883323556,
+            "max_reduction_percent": 89.17653781732714
+          },
+          "peak_tail": {
+            "median_reduction_percent": 80.52870867579023,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 76.30619147077458,
+            "max_reduction_percent": 84.56376411687833
+          },
+          "mcs": {
+            "median_reduction_percent": 67.63323999620637,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 59.281165496143764,
+            "max_reduction_percent": 79.49972257660296
+          },
+          "is_only": {
+            "median_reduction_percent": 13.827026052697978,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 2.1110828631563106,
+            "max_reduction_percent": 30.779396885592014
+          }
+        },
+        "JS": {
+          "conventional": {
+            "median_reduction_percent": 61.59008105515453,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 45.85445299707055,
+            "max_reduction_percent": 73.26405156119415
+          },
+          "peak_tail": {
+            "median_reduction_percent": 51.11878746572117,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 31.244935955613485,
+            "max_reduction_percent": 66.3469109924255
+          },
+          "mcs": {
+            "median_reduction_percent": 90.44071939944804,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 85.4092112990285,
+            "max_reduction_percent": 93.41739504764324
+          },
+          "is_only": {
+            "median_reduction_percent": 87.65543334241318,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 79.12113171488913,
+            "max_reduction_percent": 92.39387516398864
+          }
+        }
+      },
+      "median_ESS_ratio": 0.6577373393908705,
+      "min_ESS_ratio": 0.5415953983442593,
+      "max_likelihood_mean_z": 2.7180587590372314,
+      "alpha_range": [
+        0.8193576772945119,
+        0.8899870847350415
+      ]
+    },
+    "rayleigh": {
+      "medians": {
+        "conventional": {
+          "E_p": 0.013963262229439239,
+          "E_tail": 0.20155468076995692,
+          "E_logp": 2.3158837390727127,
+          "E_tail_logp": 0.5108277945590436,
+          "JS": 0.00015066124659614787,
+          "mass": 1.0000000125412978,
+          "L1": 0.015140417767963588
+        },
+        "is_only": {
+          "E_p": 0.03752811601031789,
+          "E_tail": 0.40750324216764866,
+          "E_logp": 0.7909508052669766,
+          "E_tail_logp": 0.428623286581955,
+          "JS": 0.00040425875012737835,
+          "mass": 1.0000001519897137,
+          "L1": 0.035612367296003096
+        },
+        "mcs": {
+          "E_p": 0.028082533367445123,
+          "E_tail": 0.3733766337366883,
+          "E_logp": 1.5801293605675322,
+          "E_tail_logp": 0.4674844951529158,
+          "JS": 0.00036271275882168795,
+          "mass": 0.9999999815340201,
+          "L1": 0.0293316257242168
+        },
+        "peak_tail": {
+          "E_p": 0.011875023429966283,
+          "E_tail": 0.29580227793855063,
+          "E_logp": 3.3914826491401557,
+          "E_tail_logp": 1.0250883015185455,
+          "JS": 0.00022405866215076606,
+          "mass": 0.9999999837075088,
+          "L1": 0.013052984878279689
+        },
+        "sipf": {
+          "E_p": 0.01158113525048939,
+          "E_tail": 0.20434739503347016,
+          "E_logp": 0.7047420475602229,
+          "E_tail_logp": 0.284763101617431,
+          "JS": 9.386210169980242e-05,
+          "mass": 1.0,
+          "L1": 0.01241668131809609
+        }
+      },
+      "paired": {
+        "E_p": {
+          "conventional": {
+            "median_reduction_percent": 18.6957427849348,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 12.438526818325268,
+            "max_reduction_percent": 25.33427795257137
+          },
+          "peak_tail": {
+            "median_reduction_percent": 2.7643733265686254,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 0.9941281290885895,
+            "max_reduction_percent": 4.07553254391988
+          },
+          "mcs": {
+            "median_reduction_percent": 59.7794349170025,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 55.50535893456497,
+            "max_reduction_percent": 65.82682577797792
+          },
+          "is_only": {
+            "median_reduction_percent": 70.17719289033053,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 67.664189370947,
+            "max_reduction_percent": 71.52160317619874
+          }
+        },
+        "E_tail": {
+          "conventional": {
+            "median_reduction_percent": -0.5476863712310043,
+            "improved_cases": 5,
+            "case_count": 12,
+            "min_reduction_percent": -10.781062430582345,
+            "max_reduction_percent": 9.873312162479554
+          },
+          "peak_tail": {
+            "median_reduction_percent": 31.214944022061076,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 24.676297487802856,
+            "max_reduction_percent": 34.13729541913773
+          },
+          "mcs": {
+            "median_reduction_percent": 45.6374597328054,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 38.380623750895914,
+            "max_reduction_percent": 52.59641367630089
+          },
+          "is_only": {
+            "median_reduction_percent": 49.86130831032981,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 39.157176860006935,
+            "max_reduction_percent": 59.92702341230374
+          }
+        },
+        "E_logp": {
+          "conventional": {
+            "median_reduction_percent": 71.11011575518827,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 55.894907990656776,
+            "max_reduction_percent": 77.1294384909178
+          },
+          "peak_tail": {
+            "median_reduction_percent": 80.19829620196423,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 71.39331646620843,
+            "max_reduction_percent": 83.51070871600494
+          },
+          "mcs": {
+            "median_reduction_percent": 53.63544847647435,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 38.78275971897961,
+            "max_reduction_percent": 66.00662658965597
+          },
+          "is_only": {
+            "median_reduction_percent": 11.369779314015988,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 4.931075618050274,
+            "max_reduction_percent": 15.707590676690176
+          }
+        },
+        "E_tail_logp": {
+          "conventional": {
+            "median_reduction_percent": 41.98290270518551,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 29.250869610270726,
+            "max_reduction_percent": 55.81933756561749
+          },
+          "peak_tail": {
+            "median_reduction_percent": 71.04447404034565,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 62.797375592036296,
+            "max_reduction_percent": 79.09843050300339
+          },
+          "mcs": {
+            "median_reduction_percent": 37.44298795371391,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 26.188671558817344,
+            "max_reduction_percent": 52.091616804339026
+          },
+          "is_only": {
+            "median_reduction_percent": 29.007064303718224,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 24.953396424445252,
+            "max_reduction_percent": 42.28700951597657
+          }
+        },
+        "JS": {
+          "conventional": {
+            "median_reduction_percent": 42.178369988547985,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 29.778176973422475,
+            "max_reduction_percent": 44.61848603816778
+          },
+          "peak_tail": {
+            "median_reduction_percent": 56.86357953768759,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 44.38522405199171,
+            "max_reduction_percent": 67.78012844066367
+          },
+          "mcs": {
+            "median_reduction_percent": 74.45312130687205,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 72.38238574144155,
+            "max_reduction_percent": 77.59843666414137
+          },
+          "is_only": {
+            "median_reduction_percent": 77.45617451847079,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 74.34816271475165,
+            "max_reduction_percent": 82.13606257181523
+          }
+        }
+      },
+      "median_ESS_ratio": 0.4037220505694731,
+      "min_ESS_ratio": 0.3710542296428659,
+      "max_likelihood_mean_z": 1.861325043327865,
+      "alpha_range": [
+        0.5697702381547035,
+        0.6855088379695157
+      ]
+    },
+    "bouc_wen": {
+      "medians": {
+        "conventional": {
+          "E_p": 0.031126906168536334,
+          "E_tail": 0.3191437887699652,
+          "E_logp": 5.97499873987036,
+          "E_tail_logp": 0.8255907648094072,
+          "JS": 0.0013733750519864796,
+          "mass": 0.9999998982953182,
+          "L1": 0.04186862748093721
+        },
+        "is_only": {
+          "E_p": 0.05938795106747359,
+          "E_tail": 0.3499521587747327,
+          "E_logp": 1.68355494758477,
+          "E_tail_logp": 0.43929807651966973,
+          "JS": 0.0013462465818281566,
+          "mass": 0.9999971321188432,
+          "L1": 0.062369957471165395
+        },
+        "mcs": {
+          "E_p": 0.051601830291258144,
+          "E_tail": 0.40568726932326904,
+          "E_logp": 2.8954987655217037,
+          "E_tail_logp": 0.5234939168198658,
+          "JS": 0.0015888354211263255,
+          "mass": 1.0000020764395243,
+          "L1": 0.06102235002171881
+        },
+        "peak_tail": {
+          "E_p": 0.028743368327421928,
+          "E_tail": 0.35247977070411823,
+          "E_logp": 6.121718568330866,
+          "E_tail_logp": 0.9929912245211987,
+          "JS": 0.0015101867650088338,
+          "mass": 1.0000000495115708,
+          "L1": 0.040208692278846214
+        },
+        "sipf": {
+          "E_p": 0.02844202884277211,
+          "E_tail": 0.2536378220564753,
+          "E_logp": 1.7328830543655962,
+          "E_tail_logp": 0.3878026710023252,
+          "JS": 0.0008109650901378528,
+          "mass": 1.0,
+          "L1": 0.03752133018629987
+        }
+      },
+      "paired": {
+        "E_p": {
+          "conventional": {
+            "median_reduction_percent": 8.390727943721139,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 4.32064942662641,
+            "max_reduction_percent": 10.997024288999647
+          },
+          "peak_tail": {
+            "median_reduction_percent": 1.1972203240582624,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 0.06419734300687763,
+            "max_reduction_percent": 2.3785949320464406
+          },
+          "mcs": {
+            "median_reduction_percent": 44.55785370160497,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 34.243594352713544,
+            "max_reduction_percent": 49.78292448821902
+          },
+          "is_only": {
+            "median_reduction_percent": 51.82926972400848,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 44.715659417409995,
+            "max_reduction_percent": 56.91920874013785
+          }
+        },
+        "E_tail": {
+          "conventional": {
+            "median_reduction_percent": 19.60317636938381,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 11.407168197122663,
+            "max_reduction_percent": 23.79501197918422
+          },
+          "peak_tail": {
+            "median_reduction_percent": 27.563166580082655,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 15.964352429220652,
+            "max_reduction_percent": 30.81031216921758
+          },
+          "mcs": {
+            "median_reduction_percent": 36.60448705424456,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 7.330811125820979,
+            "max_reduction_percent": 42.67165554758298
+          },
+          "is_only": {
+            "median_reduction_percent": 27.629412195895064,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 16.15856920843035,
+            "max_reduction_percent": 31.924529743620788
+          }
+        },
+        "E_logp": {
+          "conventional": {
+            "median_reduction_percent": 71.21829569531555,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 67.83949830964795,
+            "max_reduction_percent": 73.37996663299778
+          },
+          "peak_tail": {
+            "median_reduction_percent": 71.97474228747625,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 68.73989792387546,
+            "max_reduction_percent": 74.09295503193333
+          },
+          "mcs": {
+            "median_reduction_percent": 39.67397229787808,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 35.975106329274865,
+            "max_reduction_percent": 46.732522590103585
+          },
+          "is_only": {
+            "median_reduction_percent": -2.507529528979302,
+            "improved_cases": 1,
+            "case_count": 12,
+            "min_reduction_percent": -4.927242581056435,
+            "max_reduction_percent": 0.7718006124058596
+          }
+        },
+        "E_tail_logp": {
+          "conventional": {
+            "median_reduction_percent": 52.41269063595277,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 44.31664738330133,
+            "max_reduction_percent": 55.602662236225285
+          },
+          "peak_tail": {
+            "median_reduction_percent": 60.175772284142525,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 51.97830409540103,
+            "max_reduction_percent": 63.376064554285975
+          },
+          "mcs": {
+            "median_reduction_percent": 25.447948301491564,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 0.6705438212019743,
+            "max_reduction_percent": 30.469456424294762
+          },
+          "is_only": {
+            "median_reduction_percent": 11.90046595068334,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 6.411116790991622,
+            "max_reduction_percent": 13.592609023481439
+          }
+        },
+        "JS": {
+          "conventional": {
+            "median_reduction_percent": 40.87009728196287,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 33.14609383807936,
+            "max_reduction_percent": 45.90876312644109
+          },
+          "peak_tail": {
+            "median_reduction_percent": 46.495425454923804,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 37.126453116219984,
+            "max_reduction_percent": 50.52495571381505
+          },
+          "mcs": {
+            "median_reduction_percent": 49.34232527388653,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 27.418151631676235,
+            "max_reduction_percent": 56.59022867001398
+          },
+          "is_only": {
+            "median_reduction_percent": 41.14386710675294,
+            "improved_cases": 12,
+            "case_count": 12,
+            "min_reduction_percent": 32.055535808340274,
+            "max_reduction_percent": 45.519859082337575
+          }
+        }
+      },
+      "median_ESS_ratio": 0.6051983333572195,
+      "min_ESS_ratio": 0.5271219578425049,
+      "max_likelihood_mean_z": 2.1973942247905853,
+      "alpha_range": [
+        0.7679745463864308,
+        0.8473549671523408
+      ]
+    }
+  },
+  "records": 840,
+  "terminal_records": 720
+}
