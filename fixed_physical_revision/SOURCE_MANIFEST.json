@@ -1,0 +1,75 @@
+{
+  "scope": "Explicitly authorized public scope: implementation notes, computational code and three aggregate tables. Detailed run-level records, process/cache metadata, archived protocol/reference files and binary payloads are not published.",
+  "files": [
+    {
+      "path": "code/analysis_tools.py",
+      "sha256": "f1f7e1adf54b98f67d10e66ea874a191cafc0a18ce7eb8c4909411721feb5292",
+      "bytes": 17109
+    },
+    {
+      "path": "code/fixed_engine_validation.py",
+      "sha256": "91c72bf8887799a33503667d1b8787ea3ee9a7551fede549722045556d364265",
+      "bytes": 6939
+    },
+    {
+      "path": "code/fixed_physical_engine.py",
+      "sha256": "367105bb904ceb13357168ee03a7f2bb727c69a6e1301ef60d95df88d8b6fe6a",
+      "bytes": 16780
+    },
+    {
+      "path": "code/models.py",
+      "sha256": "6f796f8f5b36a8368b6bd1e2d1f6894402915c013b461079bf4f55a0ec72161c",
+      "bytes": 4002
+    },
+    {
+      "path": "code/plot_fixed_physical.py",
+      "sha256": "ee62c1134adb0a13a982896fae89d6849668a2e20627208b5829c4b82fbcc62e",
+      "bytes": 35703
+    },
+    {
+      "path": "code/reference_data.py",
+      "sha256": "fd4bb003baae198c9f42ce43d2f69cc5fdacbd9cb88c7b9cc1bbf4243ae1bca4",
+      "bytes": 9884
+    },
+    {
+      "path": "code/run_fixed_physical.py",
+      "sha256": "32317df97519dd30f0ac03463d190b18dc9f41a3c01d6b37abde5cbe7f50dc10",
+      "bytes": 19743
+    },
+    {
+      "path": "code/solver.py",
+      "sha256": "cf62b6522568b9af8c476d6f2b2cd7453c3a57d0ff9db0b16343e7af91feabca",
+      "bytes": 20447
+    },
+    {
+      "path": "README.md",
+      "sha256": "26e37adc0ddca24290674de411ffd8d28e15b14099b4f28f6b737e30de407eb0",
+      "bytes": 3426
+    },
+    {
+      "path": "IMPLEMENTATION.md",
+      "sha256": "462ec56d1423d10b9658e369e9c0980d5134af6d1c8f1f11374df7721fc3a49c",
+      "bytes": 16475
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "b91d99b39e9266af993241b8f3b92d2b85e956a0dd1d2e42545f548e34338c3f",
+      "bytes": 126
+    },
+    {
+      "path": "results/fixed_physical_summary.csv",
+      "sha256": "4700e09cd9373dad840f643bc62e4927b71869cfba1242972093c71ab2fd4031",
+      "bytes": 7839
+    },
+    {
+      "path": "results/fixed_physical_plot_summary.csv",
+      "sha256": "9a5c5c1f1eb4096fa419292ff4cbfbfe27cbada141b36bea1516c90afb6b9700",
+      "bytes": 10153
+    },
+    {
+      "path": "results/fixed_physical_paired_comparisons.csv",
+      "sha256": "5ae129459fe14a6e0931734576496598dfbdd9ec75aceeb06be5dbc52515c9ad",
+      "bytes": 6916
+    }
+  ]
+}
